@@ -1,0 +1,27 @@
+/* WaffleHub Admin 1.0.0-dev.1 — Filament 5 */
+html.dark .fi-body {
+ --color-background: 220 13% 8%;
+ --color-background-secondary: 216 16% 11%;
+ --wa-panel: #181c22; --wa-border: #303741; --wa-muted: #aab7c5;
+ background:#101216;
+ color-scheme:dark;
+}
+html.dark :is(.fi-topbar,.fi-sidebar,.fi-sidebar-header,.fi-topbar nav){background:#15191f;border-color:#303741}
+html.dark :is(.fi-section,.fi-contained,.fi-ta-ctn,.fi-wi-stats-overview-stat,.fi-widget-wrapper,.fi-tabs,.fi-dropdown-panel,.fi-modal-window){background:#181c22;border-color:#303741;box-shadow:0 0 0 1px #303741}
+html.dark :is(.fi-section-header,.fi-ta-header,.fi-ta-header-cell,.fi-ta-header-row,.fi-ta-row,.fi-section-content){border-color:#303741}
+html.dark :is(.fi-ta-header-row,.fi-ta-header-cell,.fi-input-wrp){background:#20252d}
+html.dark .fi-sidebar-item-button{border-radius:8px;min-height:40px}
+html.dark .fi-sidebar-item-button:hover{background:#20252d}
+html.dark .fi-sidebar-item.fi-active .fi-sidebar-item-button{background:#20364a;color:#93c5fd}
+html.dark .fi-sidebar-group-label{color:#aab7c5;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+html.dark .fi-sidebar-nav{scrollbar-width:thin;scrollbar-color:#465365 transparent}
+html.dark .fi-wi-stats-overview-stat{border-radius:16px;min-height:132px}
+html.dark .fi-wi-stats-overview-stat-value{font-size:2rem;font-weight:700;letter-spacing:-.04em}
+html.dark .fi-wi-stats-overview-stat-label{color:#b8c2ce}
+html.dark .fi-header-heading{letter-spacing:-.035em;font-weight:700}
+html.dark .fi-section{border-radius:14px}
+html.dark .fi-ta-row:hover{background:#20252d}
+html.dark .fi-input-wrp{border-radius:8px}
+html.dark .fi-input-wrp:focus-within{outline:2px solid #60a5fa;outline-offset:1px}
+html.dark .fi-simple-main{background:#181c22}
+@media(min-width:1024px){.fi-main{max-width:90rem}}
