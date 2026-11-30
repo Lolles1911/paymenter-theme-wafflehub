@@ -1,4 +1,4 @@
-/* WaffleHub Admin 2.0.0-beta.1 — Filament 5 */
+/* WaffleHub Admin 2.0.0-beta.2 — Filament 5 */
 html.dark .fi-body {
  --color-background: 220 20% 7%; --color-background-secondary: 218 19% 12%;
  --wa-panel:#171e29; --wa-border:#2b3747; --wa-muted:#aab8ca;
@@ -41,7 +41,8 @@ html.dark .fi-ta-empty-state{padding-block:24px!important}
  html.dark .fi-main :has(> .fi-wi-stats-overview):has(> .fi-wi-chart)> .fi-wi-chart{grid-column:1/9!important;grid-row:2/span 2!important;min-width:0}
  html.dark .fi-main :has(> .fi-wi-stats-overview):has(> .fi-wi-chart)> :not(.fi-wi-stats-overview):not(.fi-wi-chart){grid-column:9/-1!important;min-width:0}
 }
-@media(min-width:1600px){
- html.dark .fi-wi-stats-overview :has(> .fi-wi-stats-overview-stat){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}
-}
+
 @media(prefers-reduced-motion:reduce){html.dark .fi-sidebar-item-button{transition:none}}
+
+/* Preserve Filament's native grid and column wrappers. */
+html.dark .fi-body .fi-wi-stats-overview-stat{width:100%;max-width:none;box-sizing:border-box}
