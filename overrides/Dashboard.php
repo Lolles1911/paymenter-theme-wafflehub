@@ -30,7 +30,7 @@ class Dashboard extends BaseDashboard
         ] as $resource => [$label, $icon]) {
             $class = 'App\\Admin\\Resources\\' . $resource;
             if (class_exists($class) && $class::canAccess()) {
-                $actions[] = \\Filament\\Actions\\Action::make($resource)
+                $actions[] = \Filament\Actions\Action::make($resource)
                     ->label($label)->icon($icon)->color('gray')
                     ->url($class::getUrl('index'));
             }
