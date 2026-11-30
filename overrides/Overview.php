@@ -13,6 +13,23 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class Overview extends BaseWidget
 {
+    protected string $view = 'admin.widgets.wafflehub-overview';
+
+    protected function getViewData(): array
+    {
+        $orders = collect();
+        $services = collect();
+        $orderResource = 'App\\Admin\\Resources\\OrderResource';
+        $serviceResource = 'App\\Admin\\Resources\\ServiceResource';
+        if (class_exists($orderResource) && $orderResource::canAccess() && $orderResource::canViewAny()) {
+            $orders = $orderResource::getEloquentQuery()->latest('created_at')->limit(5)->get();
+        }
+        if (class_exists($serviceResource) && $serviceResource::canAccess() && $serviceResource::canViewAny()) {
+            $services = $serviceResource::getEloquentQuery()->selectRaw('status, count(*) as total')->groupBy('status')->get();
+        }
+        return ['metrics' => $this->getStats(), 'recentOrders' => $orders, 'serviceBreakdown' => $services];
+    }
+
     protected ?string $pollingInterval = '60s';
 
     protected function getStats(): array
