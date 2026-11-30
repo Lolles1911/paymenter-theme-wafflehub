@@ -1,4 +1,4 @@
-/* WaffleHub Admin 2.0.0-beta.4 — Filament 5 */
+/* WaffleHub Admin 2.0.0-beta.5 — Filament 5 */
 html.dark .fi-body {
  --color-background: 220 20% 7%; --color-background-secondary: 218 19% 12%;
  --wa-panel:#171e29; --wa-border:#2b3747; --wa-muted:#aab8ca;
@@ -100,3 +100,31 @@ html.dark .fi-header .fi-btn{background:#202d3e;border:1px solid #40516a}
 html.dark .fi-wi-chart .fi-wi-chart-canvas-ctn,html.dark .fi-wi-chart canvas{max-height:250px!important}
 html.dark .fi-wi-chart .fi-wi-chart-canvas-ctn{height:250px!important}
 html.dark .fi-wi-stats-overview{border:0!important;box-shadow:none!important}
+
+/* Beta 5: independent visual system, retaining native Filament navigation. */
+html.dark .fi-body{background:#0d1420;--wa-panel:#162235;--wa-border:#293c55}
+html.dark :is(.fi-topbar,.fi-sidebar,.fi-sidebar-header,.fi-topbar nav){background:#111c2c}
+html.dark .fi-sidebar .fi-sidebar-nav{padding-inline:16px!important}
+html.dark .fi-sidebar .fi-sidebar-item-button{min-height:42px;padding-inline:14px!important}
+html.dark .fi-sidebar-group-label{color:#a7bad3;letter-spacing:.13em}
+html.dark .fi-sidebar-item.fi-active :is(a,button){background:#203b58!important;color:#c7e4ff}
+html.dark .fi-header{padding-block:18px!important}
+html.dark .fi-header .fi-btn{background:#1b2c42;border-color:#39516d;padding:10px 14px}
+html.dark .fi-body .fi-wi-stats-overview-stat{min-height:124px!important;padding:18px 20px!important;background:linear-gradient(125deg,#1b2d43,#152132)!important;border-radius:14px}
+html.dark .fi-body .fi-wi-stats-overview-stat-value{font-size:2.25rem!important}
+html.dark .fi-wi-stats-overview-stat-label{font-size:13px;font-weight:600}
+html.dark .fi-wi-stats-overview-stat-description{font-size:12px}
+html.dark :is(.fi-section,.fi-ta-ctn,.fi-modal-window,.fi-dropdown-panel){background:#162235;border-color:#293c55;box-shadow:0 0 0 1px #293c55}
+html.dark :is(.fi-ta-header-row,.fi-ta-header-cell){background:#1e3046}
+html.dark .fi-ta-row:hover{background:#20354e}
+html.dark .fi-ta-cell{padding-block:9px}
+html.dark .fi-topbar .fi-input-wrp{background:#0d1726;border-radius:12px}
+html.dark .fi-wi-chart-grid-color{color:#35465d!important}
+html.dark .fi-wi-chart .fi-wi-chart-canvas-ctn{height:280px!important;max-height:280px!important}
+html.dark .fi-wi-chart canvas{max-height:280px!important}
+@media(max-width:767px){
+ html.dark .fi-header{padding-block:10px!important}
+ html.dark .fi-body .fi-wi-stats-overview-stat{min-height:96px!important;padding:14px!important}
+ html.dark .fi-wi-chart .fi-wi-chart-canvas-ctn{height:210px!important;max-height:210px!important}
+ html.dark .fi-wi-chart canvas{max-height:210px!important}
+}
