@@ -37,11 +37,11 @@ class Overview extends BaseWidget
                 ->descriptionIcon('heroicon-m-chat-bubble-left-right')
                 ->color('warning'),
             Stat::make('Pending invoices', Invoice::query()->where('status', 'pending')->count())
-                ->description('Awaiting payment')->color('warning'),
+                ->description('Awaiting payment')->descriptionIcon('heroicon-m-document-text')->color('warning'),
             Stat::make('New orders', Order::query()->where('created_at', '>=', now()->subDays(30))->count())
-                ->description('Orders created · last 30 days')->color('info'),
+                ->description('Orders · last 30 days')->descriptionIcon('heroicon-m-shopping-bag')->color('info'),
             Stat::make('Registered users', User::query()->count())
-                ->description('Registered user accounts')->color('gray'),
+                ->description('Registered user accounts')->descriptionIcon('heroicon-m-users')->color('gray'),
         ];
     }
 

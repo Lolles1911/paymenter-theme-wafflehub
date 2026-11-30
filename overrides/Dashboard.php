@@ -16,7 +16,7 @@ class Dashboard extends BaseDashboard
 
     public function getSubheading(): string|Htmlable|null
     {
-        return 'Manage subscriptions, revenue and customer support.';
+        return 'Operations overview · subscriptions, billing and customer support.';
     }
 
     public function getColumns(): int|array
