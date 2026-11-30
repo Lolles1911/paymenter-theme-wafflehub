@@ -1,4 +1,4 @@
-/* WaffleHub Admin 3.2.0 — Operations Studio / Filament 5 */
+/* WaffleHub Admin 4.0.0 — Operations Studio / Filament 5 */
 html.dark .fi-body{--studio-bg:#0c1019;--studio-panel:#151c2a;--studio-line:#303c50;--studio-text:#e8eef9;--studio-muted:#aab8cf;--studio-accent:#a99aff;background:var(--studio-bg);color-scheme:dark}
 html.dark :is(.fi-topbar,.fi-sidebar,.fi-sidebar-header,.fi-topbar nav){background:#111725;border-color:var(--studio-line)}
 html.dark .fi-topbar{box-shadow:0 1px 0 var(--studio-line)}
@@ -50,7 +50,7 @@ html.dark .fi-main :has(> .fi-wi-stats-overview):has(> .fi-wi-chart)> :not(.fi-w
 @media(prefers-reduced-motion:reduce){html.dark .fi-sidebar-item-button{transition:none}}
 
 /* Independent operations workspace */
-html.dark .fi-body .fi-main{padding-top:72px!important}
+html.dark .fi-body .fi-main{padding-top:24px!important}
 html.dark .fi-sidebar .fi-sidebar-item-button{margin-inline:8px}
 .wa-studio{display:grid;gap:16px;color:#e8eef9}
 .wa-intro{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px;border:1px solid #494263;border-radius:16px;background:linear-gradient(115deg,#30294b,#151c2a 75%)}
@@ -69,3 +69,23 @@ html.dark .fi-sidebar .fi-sidebar-item-button{margin-inline:8px}
 .wa-empty{padding:24px 0;color:#aab8cf;font-size:13px}
 @media(min-width:1500px){.wa-metrics{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:767px){.wa-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.wa-detail-grid{grid-template-columns:1fr}.wa-intro{padding:16px}}
+
+/* Compact control center */
+html.dark .fi-header{padding-block:8px 10px}
+html.dark .fi-sidebar-nav{padding-inline:16px!important}
+html.dark .fi-sidebar .fi-sidebar-item-button{margin-inline:0}
+html.dark .fi-sidebar-item-label{font-size:13px;font-weight:550}
+.wa-studio{gap:12px}
+.wa-metric{--accent:#b5a5ff;padding:14px;border-top:2px solid var(--accent);background:linear-gradient(145deg,#20283b,#151c2a 80%)}
+.wa-metric-1{--accent:#55d9aa}.wa-metric-2,.wa-metric-3{--accent:#ffc66d}.wa-metric-4{--accent:#79b9ff}
+.wa-metric-top{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#c3cee0;font-size:12px}
+.wa-metric-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#30394d;color:var(--accent);flex-shrink:0}
+.wa-metric-icon svg{width:18px;height:18px}
+.wa-detail{padding:14px 18px}
+.wa-breakdown{display:flex;align-items:center;gap:18px}
+.wa-donut{position:relative;width:100px;flex:0 0 100px;aspect-ratio:1}
+.wa-donut svg{width:100%;height:100%}
+.wa-donut strong{position:absolute;inset:0;display:grid;place-items:center;font-size:23px}
+.wa-legend{flex:1;min-width:0}
+.wa-data-row{padding:8px 0}
+@media(max-width:767px){html.dark .fi-body .fi-main{padding-top:16px!important}.wa-metric{padding:10px}.wa-metric-top{flex-wrap:wrap}}
