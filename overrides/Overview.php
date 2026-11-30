@@ -1,0 +1,43 @@
+<?php
+namespace App\Admin\Widgets;
+
+use App\Enums\InvoiceTransactionStatus;
+use App\Models\InvoiceTransaction;
+use App\Models\Service;
+use App\Models\Ticket;
+use Filament\Widgets\StatsOverviewWidget as BaseWidget;
+use Filament\Widgets\StatsOverviewWidget\Stat;
+
+class Overview extends BaseWidget
+{
+    protected ?string $pollingInterval = '60s';
+
+    protected function getStats(): array
+    {
+        $revenue = InvoiceTransaction::query()
+            ->where('status', InvoiceTransactionStatus::Succeeded)
+            ->where('is_credit_transaction', false)
+            ->where('created_at', '>=', now()->subDays(30))
+            ->sum('amount');
+
+        return [
+            Stat::make('Revenue', $revenue)
+                ->description('Successful payments · last 30 days')
+                ->descriptionIcon('heroicon-m-banknotes')
+                ->color('info'),
+            Stat::make('Active services', Service::query()->where('status', 'active')->count())
+                ->description('Currently active subscriptions')
+                ->descriptionIcon('heroicon-m-check-circle')
+                ->color('success'),
+            Stat::make('Open tickets', Ticket::query()->where('status', '!=', 'closed')->count())
+                ->description('Unresolved support requests')
+                ->descriptionIcon('heroicon-m-chat-bubble-left-right')
+                ->color('warning'),
+        ];
+    }
+
+    public static function canView(): bool
+    {
+        return auth()->user()->hasPermission('admin.widgets.overview');
+    }
+}
