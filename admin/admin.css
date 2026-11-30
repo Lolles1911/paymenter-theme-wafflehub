@@ -162,3 +162,47 @@ html.dark .fi-wi-chart canvas{max-height:240px!important}
 @media(max-width:1250px){.wa-command-grid{grid-template-columns:1fr}}
 @media(max-width:767px){.wa-command-grid .wa-finance-grid,.wa-detail-grid{grid-template-columns:1fr}.wa-metric strong{font-size:24px}html.dark .fi-ta-header-toolbar{padding:10px}}
 @media(prefers-reduced-motion:reduce){html.dark .fi-ta-row{transition:none}}
+
+/* Admin 9 — individual resource workspaces */
+html.dark .fi-sidebar .fi-sidebar-nav{padding-inline:14px!important}
+html.dark .fi-sidebar .fi-sidebar-nav-groups{padding-inline:0!important}
+html.dark .fi-sidebar .fi-sidebar-item-button{padding-inline:12px!important}
+html.dark .fi-topbar{border-bottom:1px solid #303b50}
+html.dark .fi-header-heading{letter-spacing:-.035em}
+html.dark .fi-header-heading[data-wa-subtitle]::after{content:attr(data-wa-subtitle);display:block;font-size:13px;font-weight:400;letter-spacing:0;color:#aab8cf;margin-top:8px}
+html.dark:is([data-wa-resource="users"],:has(.fi-sidebar-item.fi-active a[href*="/users"])){--wa-resource:#b5a5ff}
+html.dark:is([data-wa-resource="services"],:has(.fi-sidebar-item.fi-active a[href*="/services"])){--wa-resource:#55d9aa}
+html.dark:is([data-wa-resource="orders"],:has(.fi-sidebar-item.fi-active a[href*="/orders"])){--wa-resource:#79b9ff}
+html.dark:is([data-wa-resource="invoices"],:has(.fi-sidebar-item.fi-active a[href*="/invoices"])){--wa-resource:#ffc66d}
+html.dark:is([data-wa-resource="products"],:has(.fi-sidebar-item.fi-active a[href*="/products"])){--wa-resource:#c5a5ff}
+html.dark:is([data-wa-resource="tickets"],:has(.fi-sidebar-item.fi-active a[href*="/tickets"])){--wa-resource:#79d6df}
+html.dark:is([data-wa-resource],:has(.fi-sidebar-item.fi-active a:is([href*="/users"],[href*="/services"],[href*="/orders"],[href*="/invoices"],[href*="/products"],[href*="/tickets"]))) .fi-header{border-bottom:1px solid #303c50;padding-bottom:18px}
+html.dark:is([data-wa-resource],:has(.fi-sidebar-item.fi-active a:is([href*="/users"],[href*="/services"],[href*="/orders"],[href*="/invoices"],[href*="/products"],[href*="/tickets"]))) .fi-ta-ctn{border-top:3px solid var(--wa-resource);border-radius:14px}
+html.dark:is([data-wa-resource],:has(.fi-sidebar-item.fi-active a:is([href*="/users"],[href*="/services"],[href*="/orders"],[href*="/invoices"],[href*="/products"],[href*="/tickets"]))) .fi-ta-header-cell{font-size:13px}
+html.dark:is([data-wa-resource],:has(.fi-sidebar-item.fi-active a:is([href*="/users"],[href*="/services"],[href*="/orders"],[href*="/invoices"],[href*="/products"],[href*="/tickets"]))) .fi-ta-cell{padding-block:12px}
+html.dark:is([data-wa-resource],:has(.fi-sidebar-item.fi-active a:is([href*="/users"],[href*="/services"],[href*="/orders"],[href*="/invoices"],[href*="/products"],[href*="/tickets"]))) .fi-header-heading::after{color:var(--wa-resource)}
+html.dark:is([data-wa-resource="users"],:has(.fi-sidebar-item.fi-active a[href*="/users"])) .fi-ta-cell:first-child{font-weight:650}
+html.dark:is([data-wa-resource="services"],:has(.fi-sidebar-item.fi-active a[href*="/services"])) .fi-badge{border-radius:20px}
+html.dark:is([data-wa-resource="orders"],:has(.fi-sidebar-item.fi-active a[href*="/orders"])) .fi-ta-row:hover{background:#1d2b40}
+html.dark:is([data-wa-resource="invoices"],:has(.fi-sidebar-item.fi-active a[href*="/invoices"])) .fi-ta-cell{font-variant-numeric:tabular-nums}
+html.dark:is([data-wa-resource="products"],:has(.fi-sidebar-item.fi-active a[href*="/products"])) .fi-section{border-top:2px solid var(--wa-resource)}
+html.dark:is([data-wa-resource="tickets"],:has(.fi-sidebar-item.fi-active a[href*="/tickets"])) .fi-ta-row:hover{background:#1a3039}
+.wa-orders-head{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid #344158;color:#aab8cf;font-size:12px;font-weight:650}
+.wa-orders-head span:last-child{text-align:right}
+.wa-metric-top,.wa-detail p,.wa-metric small{font-size:13px}
+.wa-order-row strong{font-size:14px}
+.wa-order-row small{font-size:13px}
+.wa-detail h3{font-size:16px}
+@media(max-width:767px){.wa-orders-head{display:none}}
+
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/users"]) .fi-header-heading::after{content:"Customer management";display:block;font-size:13px;font-weight:400;letter-spacing:0;margin-top:8px;color:var(--wa-resource)}
+
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/services"]) .fi-header-heading::after{content:"Subscription management";display:block;font-size:13px;font-weight:400;letter-spacing:0;margin-top:8px;color:var(--wa-resource)}
+
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/orders"]) .fi-header-heading::after{content:"Order management";display:block;font-size:13px;font-weight:400;letter-spacing:0;margin-top:8px;color:var(--wa-resource)}
+
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/invoices"]) .fi-header-heading::after{content:"Billing workspace";display:block;font-size:13px;font-weight:400;letter-spacing:0;margin-top:8px;color:var(--wa-resource)}
+
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/products"]) .fi-header-heading::after{content:"Product catalog";display:block;font-size:13px;font-weight:400;letter-spacing:0;margin-top:8px;color:var(--wa-resource)}
+
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/tickets"]) .fi-header-heading::after{content:"Support workspace";display:block;font-size:13px;font-weight:400;letter-spacing:0;margin-top:8px;color:var(--wa-resource)}

@@ -30,7 +30,7 @@
             @empty <div class="wa-empty">No upcoming renewals available.</div> @endforelse
         </section></div>
         <div class="wa-detail-grid">
-            <section class="wa-detail"><h3>Recent orders</h3><p>Latest five orders</p>
+            <section class="wa-detail"><h3>Recent orders</h3><p>Latest five orders</p><div class="wa-orders-head"><span>Customer / product</span><span>Amount / status</span><span>Created</span></div>
                 @forelse($recentOrders as $order)
                     <div class="wa-order-row">
                         <div><strong>@if(isset($orderLinks[$order->getKey()]))<a class="wa-order-link" href="{{ $orderLinks[$order->getKey()] }}">Order #{{ $order->getKey() }}</a>@else Order #{{ $order->getKey() }} @endif · {{ $order->user?->name ?? 'Unknown customer' }}</strong><small>{{ $order->services->map(fn ($service) => $service->product?->name ?? 'Unknown product')->unique()->implode(', ') ?: 'No services' }}</small></div>
