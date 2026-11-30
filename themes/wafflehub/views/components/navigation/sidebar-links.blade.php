@@ -39,7 +39,7 @@
             </div>
         </div>
         @else
-        <div class="flex items-center rounded-lg {{ $nav['active'] ? 'bg-primary/5' : 'hover:bg-primary/5' }}">
+        <div class="flex items-center rounded-lg {{ $nav['active'] ? 'hub-side-active bg-primary/5' : 'hover:bg-primary/5' }}">
             <x-navigation.link :href="$nav['url']"
                 :spa="$nav['spa'] ?? true" class="w-full">
                 @isset($nav['icon'])
@@ -92,7 +92,7 @@
             </div>
         </div>
         @else
-        <div class="{{ in_array(rtrim($nav['url'] ?? '', '/'), $topUrls, true) ? 'hidden md:flex' : 'flex' }} items-center rounded-lg {{ $nav['active'] ? 'bg-primary/5' : 'hover:bg-primary/5' }}">
+        <div class="{{ in_array(rtrim($nav['url'] ?? '', '/'), $topUrls, true) ? 'hidden md:flex' : 'flex' }} items-center rounded-lg {{ $nav['active'] ? 'hub-side-active bg-primary/5' : 'hover:bg-primary/5' }}">
             <x-navigation.link :href="$nav['url']"
                 :spa="$nav['spa'] ?? true"
                 class="w-full">
@@ -115,4 +115,7 @@
 
         </div>
     </div>
+    @auth
+    <div class="hub-side-profile">{{ auth()->user()->name }}</div>
+    @endauth
 </div>
