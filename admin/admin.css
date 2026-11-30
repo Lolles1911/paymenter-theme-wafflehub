@@ -1,4 +1,4 @@
-/* WaffleHub Admin 1.0.0-dev.1 — Filament 5 */
+/* WaffleHub Admin 1.0.0-dev.2 — Filament 5 */
 html.dark .fi-body {
  --color-background: 220 13% 8%;
  --color-background-secondary: 216 16% 11%;
@@ -25,3 +25,25 @@ html.dark .fi-input-wrp{border-radius:8px}
 html.dark .fi-input-wrp:focus-within{outline:2px solid #60a5fa;outline-offset:1px}
 html.dark .fi-simple-main{background:#181c22}
 @media(min-width:1024px){.fi-main{max-width:90rem}}
+
+/* Control Center dev.2 — native Filament widgets remain intact. */
+html.dark .fi-wi-widget.fi-wi-stats-overview,
+html.dark .fi-wi-stats-overview.fi-widget-wrapper {background:transparent;box-shadow:none;border:0}
+html.dark .fi-wi-stats-overview-stat {min-height:120px;overflow:hidden;box-shadow:inset 0 0 0 1px #303741;border:0;border-radius:12px}
+html.dark .fi-wi-stats-overview-stat-label {font-size:13px;font-weight:600}
+html.dark .fi-wi-stats-overview-stat-value {font-size:2.1rem}
+html.dark .fi-wi-stats-overview-stat-description {font-size:12px}
+html.dark .fi-wi-chart canvas {max-height:270px}
+html.dark .fi-wi-chart .fi-section-content {padding:16px}
+html.dark .fi-sidebar-item-button {min-height:36px}
+html.dark .fi-sidebar-item.fi-active .fi-sidebar-item-button {box-shadow:inset 3px 0 #60a5fa;background:#20364a}
+html.dark .fi-sidebar-item.fi-active .fi-sidebar-item-label {color:#93c5fd}
+html.dark .fi-sidebar-item.fi-active .fi-sidebar-item-icon {color:#60a5fa}
+html.dark .fi-header-heading {font-size:1.75rem}
+html.dark .fi-wi-widget:not(.fi-wi-stats-overview) {min-width:0}
+@media(min-width:1280px){
+  .fi-wi-widgets:has(> .fi-wi-chart):has(> .fi-wi-stats-overview) {grid-template-columns:repeat(12,minmax(0,1fr))!important;align-items:start}
+  .fi-wi-widgets:has(> .fi-wi-chart):has(> .fi-wi-stats-overview)> .fi-wi-stats-overview {grid-column:1/-1!important}
+  .fi-wi-widgets:has(> .fi-wi-chart):has(> .fi-wi-stats-overview)> .fi-wi-chart {grid-column:1/9!important;grid-row:2/span 2}
+  .fi-wi-widgets:has(> .fi-wi-chart):has(> .fi-wi-stats-overview)> .fi-wi-widget:not(.fi-wi-chart):not(.fi-wi-stats-overview) {grid-column:9/-1!important}
+}
