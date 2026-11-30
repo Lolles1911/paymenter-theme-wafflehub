@@ -10,7 +10,7 @@
         </div>
     </div>
     @endif
-    <header class="hub-service-heading"><span class="hub-product-icon" aria-hidden="true">▶</span><div><span class="hub-eyebrow">{{ app()->getLocale() === 'da' ? 'Mit abonnement' : 'My subscription' }}</span><h1>{{ $service->product->name }}</h1></div></header>
+    <header class="hub-service-heading"><span class="hub-product-icon" aria-hidden="true">▶</span><div><span class="hub-eyebrow">{{ app()->getLocale() === 'da' ? 'Mit abonnement' : 'My subscription' }}</span><h1>{{ $service->product->name }}</h1></div><span class="hub-service-badge" data-status="{{ $service->cancellation && $service->status === 'active' ? 'cancellation_pending' : $service->status }}">{{ __('services.statuses.' . ($service->cancellation && $service->status === 'active' ? 'cancellation_pending' : $service->status)) }}</span></header>
     <div class="hub-service-layout">
     <div class="hub-tile hub-detail hub-service-meta p-6 mt-2">
         <div class="flex flex-col md:flex-row justify-between">
@@ -19,7 +19,7 @@
         <div class="hub-service-facts">
             <div>
                 <h4 class="text-lg font-semibold">{{ __('services.product_details') }}:</h4>
-                <div class="mt-2">
+                <div class="mt-2 hub-fact-list">
                     @include('services.partials.label')
                     <div class="flex items-center text-base">
                         <span class="mr-2">{{ __('services.price') }}:</span>
@@ -70,7 +70,7 @@
             @if($service->cancellable || $service->upgradable || count($buttons) > 0)
             <div>
                 <h4 class="text-lg font-semibold">{{ __('services.actions') }}:</h4>
-                <div class="mt-2 flex flex-row gap-2 flex-wrap">
+                <div class="mt-2 flex flex-row gap-2 flex-wrap hub-secondary-actions">
                     @if($service->upgradable)
                     <a href="{{ route('services.upgrade', $service->id) }}">
                         <x-button.primary class="h-fit !w-fit">
@@ -107,7 +107,7 @@
                     </x-modal>
                     @endif
                 </div>
-                <div class="mt-2 flex flex-row gap-2 flex-wrap">
+                <div class="mt-2 flex flex-row gap-2 flex-wrap hub-secondary-actions">
                     @foreach ($buttons as $button)
                     <!-- If the button has a function then call it when clicked -->
                     @if (isset($button['function']))

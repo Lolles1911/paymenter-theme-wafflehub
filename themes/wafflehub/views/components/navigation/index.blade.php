@@ -1,4 +1,7 @@
 <nav class="hub-topnav w-full px-4 lg:px-8 bg-background-secondary border-b border-neutral md:h-16 flex md:flex-row flex-col justify-between fixed top-0 z-20">
+    @php
+        $dashboardUrls = collect(\App\Classes\Navigation::getDashboardLinks())->filter(fn ($link) => empty($link['children']) && !empty($link['url']))->pluck('url')->map(fn ($url) => rtrim($url, '/'))->all();
+    @endphp
     <div
         x-data="{ 
             slideOverOpen: false,
@@ -44,7 +47,7 @@
                     <x-navigation.link
                         :href="$nav['url']"
                         :spa="isset($nav['spa']) ? $nav['spa'] : true"
-                        class="flex items-center p-3">
+                        class="flex items-center p-3 {{ in_array(rtrim($nav['url'] ?? '', '/'), $dashboardUrls, true) ? 'hub-duplicate-top' : '' }}">
                         {{ $nav['name'] }}
                     </x-navigation.link>
                     @endif

@@ -57,6 +57,7 @@
     </div>
 
     <div class="flex flex-col gap-2">
+        <div class="hub-nav-label">{{ app()->getLocale() === 'da' ? 'Medlemscenter' : 'Member center' }}</div>
         @foreach (\App\Classes\Navigation::getDashboardLinks() as $nav)
         @if (!empty($nav['children']))
         <div x-data="{ activeAccordion: {{ $nav['active'] ? 'true' : 'false' }} }"
@@ -116,6 +117,6 @@
         </div>
     </div>
     @auth
-    <div class="hub-side-profile"><span class="hub-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span><div><strong>{{ auth()->user()->name }}</strong><small>{{ app()->getLocale() === 'da' ? 'Medlemskonto' : 'Member account' }}</small></div></div>
+    <div class="hub-side-profile"><img class="hub-avatar" src="{{ auth()->user()->avatar }}" alt="" /><div><strong>{{ auth()->user()->name }}</strong><small>{{ app()->getLocale() === 'da' ? 'Medlemskonto' : 'Member account' }}</small></div></div>
     @endauth
 </div>
