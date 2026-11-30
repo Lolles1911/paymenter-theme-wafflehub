@@ -1,4 +1,4 @@
-/* WaffleHub Admin 1.0.0-dev.5 — Filament 5 */
+/* WaffleHub Admin 1.0.0-dev.6 — Filament 5 */
 html.dark .fi-body {
  --color-background: 220 13% 8%;
  --color-background-secondary: 216 16% 11%;
@@ -59,3 +59,8 @@ html.dark .fi-body .fi-wi-chart .fi-section {overflow:hidden}
 html.dark .fi-body .fi-section-header {padding-block:14px}
 html.dark .fi-body .fi-ta-empty-state {padding-block:24px!important}
 html.dark .fi-body .fi-topbar .fi-input-wrp {border:1px solid #3a4655;border-radius:12px}
+
+/* dev.6: six compact operational metrics */
+html.dark .fi-body .fi-wi-stats-overview-stat {min-height:112px;padding:18px!important}
+html.dark .fi-body .fi-wi-stats-overview-stat-value {font-size:2rem!important}
+html.dark .fi-body .fi-wi-stats-overview-stat:has(.fi-color-success) {box-shadow:inset 0 3px #34d399,0 0 0 1px #303741!important}

@@ -4,6 +4,9 @@ namespace App\Admin\Widgets;
 use App\Enums\InvoiceTransactionStatus;
 use App\Models\InvoiceTransaction;
 use App\Models\Service;
+use App\Models\Invoice;
+use App\Models\Order;
+use App\Models\User;
 use App\Models\Ticket;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
@@ -33,6 +36,12 @@ class Overview extends BaseWidget
                 ->description('Unresolved support requests')
                 ->descriptionIcon('heroicon-m-chat-bubble-left-right')
                 ->color('warning'),
+            Stat::make('Pending invoices', Invoice::query()->where('status', 'pending')->count())
+                ->description('Awaiting payment')->color('warning'),
+            Stat::make('New orders', Order::query()->where('created_at', '>=', now()->subDays(30))->count())
+                ->description('Orders created · last 30 days')->color('info'),
+            Stat::make('Registered users', User::query()->count())
+                ->description('Registered user accounts')->color('gray'),
         ];
     }
 
