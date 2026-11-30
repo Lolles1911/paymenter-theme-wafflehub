@@ -1,4 +1,4 @@
-/* WaffleHub Admin 2.0.0-beta.2 — Filament 5 */
+/* WaffleHub Admin 2.0.0-beta.3 — Filament 5 */
 html.dark .fi-body {
  --color-background: 220 20% 7%; --color-background-secondary: 218 19% 12%;
  --wa-panel:#171e29; --wa-border:#2b3747; --wa-muted:#aab8ca;
@@ -46,3 +46,45 @@ html.dark .fi-ta-empty-state{padding-block:24px!important}
 
 /* Preserve Filament's native grid and column wrappers. */
 html.dark .fi-body .fi-wi-stats-overview-stat{width:100%;max-width:none;box-sizing:border-box}
+
+/* Beta 3: unified operations workspace. Native navigation and actions retained. */
+html.dark .fi-body {--wa-panel:#192330;--wa-border:#344256;--wa-muted:#b8c8db}
+html.dark .fi-topbar {min-height:64px;background:#172231;box-shadow:0 1px 0 #344256}
+html.dark .fi-sidebar {background:#131d2a}
+html.dark .fi-sidebar-nav {padding-inline:12px}
+html.dark .fi-sidebar-group-label {font-size:11px;letter-spacing:.09em;color:#aabbd0}
+html.dark .fi-sidebar-item-button {min-height:40px;padding-inline:12px;border-radius:9px}
+html.dark .fi-sidebar-item-label {font-size:13px;font-weight:550}
+html.dark .fi-sidebar-item.fi-active :is(a,button) {background:#243e59!important;box-shadow:inset 3px 0 #83c4ff}
+html.dark .fi-header {padding-block:12px 6px}
+html.dark .fi-header-heading {font-size:clamp(25px,2.4vw,36px);line-height:1.2}
+html.dark .fi-header-subheading {color:#b8c8db}
+html.dark .fi-body .fi-wi-stats-overview-stat {padding:20px!important;min-height:120px;background:linear-gradient(120deg,#1d2b3c,#192330)!important;border-color:#344256!important}
+html.dark .fi-wi-stats-overview-stat-label {font-size:13px}
+html.dark .fi-wi-stats-overview-stat-description {font-size:12px}
+html.dark .fi-body .fi-wi-stats-overview-stat-value {font-size:2.2rem!important}
+html.dark :is(.fi-section,.fi-ta-ctn,.fi-modal-window,.fi-dropdown-panel) {background:#192330;border-color:#344256;box-shadow:0 0 0 1px #344256;border-radius:14px}
+html.dark :is(.fi-ta-header-row,.fi-ta-header-cell) {background:#243244}
+html.dark .fi-ta-header-cell {padding-block:14px}
+html.dark .fi-ta-cell {padding-block:4px}
+html.dark .fi-ta-row:hover {background:#223247}
+html.dark .fi-ta-search-field .fi-input-wrp {background:#111c29}
+html.dark .fi-btn {border-radius:8px;font-weight:600}
+html.dark .fi-badge {border-radius:6px}
+html.dark .fi-input-wrp {background:#111c29;border-radius:9px}
+html.dark .fi-input-wrp:focus-within {outline-color:#83c4ff}
+html.dark .fi-tabs {padding:5px;background:#131d2a}
+html.dark .fi-tabs-item {border-radius:7px}
+html.dark .fi-wi-chart-text-color {color:#c3d2e4!important}
+html.dark .fi-wi-chart-grid-color {color:#344256!important}
+html.dark .fi-wi-chart .fi-wi-chart-canvas-ctn {height:300px!important;max-height:300px!important}
+html.dark .fi-wi-chart canvas {max-height:300px!important}
+html.dark :is(a,button):focus-visible {outline:2px solid #83c4ff;outline-offset:2px}
+@media(max-width:767px){
+ html.dark .fi-body .fi-main {padding-inline:12px}
+ html.dark .fi-header {padding-block:8px}
+ html.dark .fi-body .fi-wi-stats-overview-stat {min-height:100px;padding:14px!important}
+ html.dark .fi-wi-chart .fi-wi-chart-canvas-ctn {height:220px!important;max-height:220px!important}
+ html.dark .fi-wi-chart canvas {max-height:220px!important}
+ html.dark .fi-ta-ctn {min-width:0}
+}
