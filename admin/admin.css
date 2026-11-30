@@ -280,3 +280,21 @@ html.dark:has(.fi-sidebar-item.fi-active a[href*="/invoices"]) .fi-ta-ctn{border
 html.dark:has(.fi-sidebar-item.fi-active a[href*="/products"]) .fi-ta-ctn{border-top:4px solid #c5a5ff}
 html.dark:has(.fi-sidebar-item.fi-active a[href*="/tickets"]) .fi-ta-ctn{border-top:4px solid #79d6df}
 @media(max-width:767px){html.dark .fi-section-content{padding:16px}html.dark .fi-section-header,html.dark .fi-ta-header-toolbar,html.dark .fi-ta-pagination{padding:12px}html.dark .fi-header .fi-btn{padding-inline:10px}}
+
+/* Admin 13 — Paywarr workspace */
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/paywarr-"]) .fi-header{padding:24px;border:1px solid #344158;border-radius:16px;background:linear-gradient(115deg,#202c45,#141d2c 70%);margin-bottom:20px}
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/paywarr-"]) .fi-header-subheading{max-width:80ch;line-height:1.6}
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/paywarr-"]) .fi-ta-ctn{border-top:3px solid #9eafff}
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/paywarr-customers"]) .fi-ta-ctn{border-top-color:#79b9ff}
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/paywarr-free"]) .fi-ta-ctn{border-top-color:#55d9aa}
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/paywarr-free"]) .fi-header-subheading{background:#101b28;border:1px solid #344158;border-radius:10px;padding:14px}
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/paywarr-settings"]) .fi-sc-tabs{border:1px solid #344158;border-radius:16px;background:#141d2c}
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/paywarr-settings"]) .fi-sc-tabs .fi-tabs{background:#202c45;border-radius:12px;padding:10px;flex-wrap:wrap}
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/paywarr-settings"]) .fi-fo-field{padding:14px 0;border-bottom:1px solid #29364a}
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/paywarr-"]) .fi-ta-cell{padding-block:10px}
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/paywarr-"]) .fi-ta-text{padding-block:8px}
+html.dark .fi-sidebar-item-button{min-height:36px!important}
+html.dark .fi-sidebar-group-items{gap:2px}
+html.dark .fi-ta-header-toolbar{padding-block:12px}
+html.dark .fi-ta-row:focus-within{outline:2px solid #9eafff;outline-offset:-2px}
+@media(max-width:767px){html.dark:has(.fi-sidebar-item.fi-active a[href*="/paywarr-"]) .fi-header{padding:14px}}
