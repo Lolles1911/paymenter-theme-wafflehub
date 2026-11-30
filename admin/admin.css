@@ -1,4 +1,4 @@
-/* WaffleHub Admin 2.0.0-beta.3 — Filament 5 */
+/* WaffleHub Admin 2.0.0-beta.4 — Filament 5 */
 html.dark .fi-body {
  --color-background: 220 20% 7%; --color-background-secondary: 218 19% 12%;
  --wa-panel:#171e29; --wa-border:#2b3747; --wa-muted:#aab8ca;
@@ -88,3 +88,15 @@ html.dark :is(a,button):focus-visible {outline:2px solid #83c4ff;outline-offset:
  html.dark .fi-wi-chart canvas {max-height:220px!important}
  html.dark .fi-ta-ctn {min-width:0}
 }
+
+/* Compact command workspace; preserve native grid wrappers. */
+html.dark .fi-body .fi-sidebar .fi-sidebar-nav{padding-inline:14px!important}
+html.dark .fi-sidebar .fi-sidebar-item-button{padding-inline:12px!important}
+html.dark .fi-body .fi-wi-stats-overview-stat{min-height:88px!important;padding:12px 16px!important;background:#192330!important}
+html.dark .fi-body .fi-wi-stats-overview-stat-value{font-size:1.75rem!important}
+html.dark .fi-wi-stats-overview-stat-description{font-size:11px}
+html.dark .fi-header{padding-block:8px!important}
+html.dark .fi-header .fi-btn{background:#202d3e;border:1px solid #40516a}
+html.dark .fi-wi-chart .fi-wi-chart-canvas-ctn,html.dark .fi-wi-chart canvas{max-height:250px!important}
+html.dark .fi-wi-chart .fi-wi-chart-canvas-ctn{height:250px!important}
+html.dark .fi-wi-stats-overview{border:0!important;box-shadow:none!important}

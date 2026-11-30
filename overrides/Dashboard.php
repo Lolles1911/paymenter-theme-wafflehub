@@ -19,6 +19,25 @@ class Dashboard extends BaseDashboard
         return 'Operations overview · subscriptions, billing and customer support.';
     }
 
+    protected function getHeaderActions(): array
+    {
+        $actions = [];
+        foreach ([
+            'OrderResource' => ['Orders', 'heroicon-o-shopping-bag'],
+            'ServiceResource' => ['Subscriptions', 'heroicon-o-server-stack'],
+            'InvoiceResource' => ['Billing', 'heroicon-o-document-text'],
+            'TicketResource' => ['Support', 'heroicon-o-chat-bubble-left-right'],
+        ] as $resource => [$label, $icon]) {
+            $class = 'App\\Admin\\Resources\\' . $resource;
+            if (class_exists($class) && $class::canAccess()) {
+                $actions[] = \\Filament\\Actions\\Action::make($resource)
+                    ->label($label)->icon($icon)->color('gray')
+                    ->url($class::getUrl('index'));
+            }
+        }
+        return $actions;
+    }
+
     public function getColumns(): int|array
     {
         return ['md' => 1, 'xl' => 2];
