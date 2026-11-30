@@ -1,6 +1,6 @@
 {{-- WaffleHub: a category page. The heading across the top, the categories as a menu on the left, the products as cards. Same data as the default theme's. --}}
 <div class="hub wh-catalog hub-shop">
-    <header class="hub-shop-heading">
+    <header class="hub-shop-heading"><span class="hub-eyebrow">{{ app()->getLocale() === 'da' ? 'Abonnementer' : 'Subscriptions' }}</span>
         <h1 class="text-3xl md:text-4xl font-bold">{{ $category->name }}</h1>
         @if ($category->description)
         <article class="mt-3 prose dark:prose-invert max-w-none text-muted">
@@ -47,7 +47,7 @@
 
             <div class="hub-plan-grid">
                 @foreach ($products as $product)
-                <div class="hub-tile hub-plan">
+                <div class="hub-tile hub-plan hub-plan-v7">
                     @if ($product->image && !theme('small_images', false))
                     <img src="{{ Storage::url($product->image) }}" alt="{{ $product->name }}" class="w-full aspect-[16/9] object-cover">
                     @endif
@@ -56,6 +56,7 @@
                             @if ($product->image && theme('small_images', false))
                             <img src="{{ Storage::url($product->image) }}" alt="{{ $product->name }}" class="size-12 rounded-lg object-cover">
                             @endif
+                            @if (!$product->image)<span class="hub-product-icon" aria-hidden="true">▶</span>@endif
                             <h2 class="text-xl font-bold">{{ $product->name }}</h2>
                         </div>
                         <p class="hub-plan-price">{{ $product->price()->formatted->price }}</p>

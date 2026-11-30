@@ -116,6 +116,6 @@
         </div>
     </div>
     @auth
-    <div class="hub-side-profile">{{ auth()->user()->name }}</div>
+    <div class="hub-side-profile"><span class="hub-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span><div><strong>{{ auth()->user()->name }}</strong><small>{{ app()->getLocale() === 'da' ? 'Medlemskonto' : 'Member account' }}</small></div></div>
     @endauth
 </div>

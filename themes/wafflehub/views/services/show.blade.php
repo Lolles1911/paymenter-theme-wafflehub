@@ -10,11 +10,13 @@
         </div>
     </div>
     @endif
-    <div class="hub-tile hub-detail p-6 mt-2">
+    <header class="hub-service-heading"><span class="hub-product-icon" aria-hidden="true">▶</span><div><span class="hub-eyebrow">{{ app()->getLocale() === 'da' ? 'Mit abonnement' : 'My subscription' }}</span><h1>{{ $service->product->name }}</h1></div></header>
+    <div class="hub-service-layout">
+    <div class="hub-tile hub-detail hub-service-meta p-6 mt-2">
         <div class="flex flex-col md:flex-row justify-between">
-            <h1 class="text-2xl font-semibold">{{ __('services.services') }}</h1>
+            <h2 class="text-xl font-semibold">{{ __('services.services') }}</h2>
         </div>
-        <div class="grid md:grid-cols-2 gap-4 my-4">
+        <div class="hub-service-facts">
             <div>
                 <h4 class="text-lg font-semibold">{{ __('services.product_details') }}:</h4>
                 <div class="mt-2">
@@ -129,7 +131,7 @@
     </div>
 
     @if (count($views) > 0)
-    <div class="bg-primary-800 rounded-lg mt-2">
+    <section class="hub-tile hub-extension-panel"><header><span class="hub-eyebrow">{{ app()->getLocale() === 'da' ? 'Kom godt i gang' : 'Get started' }}</span><h2>{{ app()->getLocale() === 'da' ? 'Din streamingadgang' : 'Your streaming access' }}</h2></header>
         @if (count($views) > 1)
         <div class="flex w-fit mb-2 flex-row flex-wrap">
             @foreach ($views as $view)
@@ -146,6 +148,7 @@
         <div wire:loading.remove wire:target="changeView">
             {!! $extensionView !!}
         </div>
-    </div>
+    </section>
     @endif
+    </div>
 </div>
