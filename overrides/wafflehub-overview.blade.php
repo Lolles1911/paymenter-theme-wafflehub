@@ -1,5 +1,6 @@
 <x-filament-widgets::widget class="wa-studio-widget fi-wi-stats-overview">
-    <div class="wa-studio" wire:poll.60s>
+<div class="wa-studio wa-v10" wire:poll.60s">
+  <div class="wa-v10-heading"><div><span class="wa-eyebrow">WORKSPACE / OVERVIEW</span><h2>Business performance</h2></div><span class="wa-v10-period">30-day reporting · live overview</span></div>
         <div class="wa-metrics">
             @foreach($metrics as $metric)
                 @if($metric->getUrl())<a href="{{ $metric->getUrl() }}" class="wa-metric wa-metric-{{ $loop->index }}">@else<div class="wa-metric wa-metric-{{ $loop->index }}">@endif
@@ -8,29 +9,16 @@
                 @if($metric->getUrl())</a>@else</div>@endif
             @endforeach
         </div>
-        <div class="wa-command-grid"><div class="wa-finance-grid">
-            <section class="wa-detail wa-finance"><p class="wa-eyebrow">FINANCIAL PERFORMANCE</p><h3>Recurring revenue</h3>
+
+  <div class="wa-v10-layout">
+    <div class="wa-v10-main">
+      <section class="wa-detail wa-finance"><p class="wa-eyebrow">FINANCIAL PERFORMANCE</p><h3>Recurring revenue</h3>
                 @forelse($mrr as $currency => $amount)
                     <div class="wa-finance-values"><div><small>Estimated MRR</small><strong>{{ number_format($amount, 2) }} {{ $currency }}</strong></div><div><small>Estimated ARR</small><strong>{{ number_format($amount * 12, 2) }} {{ $currency }}</strong></div></div>
                 @empty <div class="wa-finance-values"><div><small>Estimated MRR</small><strong>—</strong></div><div><small>Estimated ARR</small><strong>—</strong></div></div><p>No recurring paid plans available.</p> @endforelse
                 <p>Active recurring services · excludes free and one-time plans</p>
             </section>
-            <section class="wa-detail"><h3>Customer growth</h3><p>New registrations · last 14 days</p><strong class="wa-growth-total">{{ array_sum(array_column($growth, 'count')) }} <small>new customers</small></strong>
-                @if(count($growth))
-                    @php $peak = max(1, max(array_column($growth, 'count'))); @endphp
-                    <div class="wa-growth" role="img" aria-label="{{ array_sum(array_column($growth,'count')) }} new customers">
-                    @foreach($growth as $day)<div title="{{ $day['label'] }}: {{ $day['count'] }}"><span>{{ $day['count'] }}</span><i style="height:{{ max(2, 70 * $day['count'] / $peak) }}px"></i><small>{{ $loop->first || $loop->last ? $day['label'] : '' }}</small></div>@endforeach
-                    </div>
-                @else <p>No customer data available.</p> @endif
-            </section>
-        </div>
-        <section class="wa-detail wa-attention"><div class="wa-renew-head"><div><h3>Renewal queue</h3><p>Active services due in the next 30 days · first eight</p></div><span>{{ $overdue }} past due</span></div>
-            @forelse($renewals as $service)
-                <div class="wa-order-row"><div><strong>{{ $service->product?->name ?? 'Service' }} #{{ $service->getKey() }}</strong><small>{{ $service->user?->name ?? 'Unknown customer' }}</small></div><strong>{{ number_format((float) $service->price * $service->quantity, 2) }} {{ $service->currency_code }}</strong><small>{{ $service->expires_at?->format('d M Y') }}</small></div>
-            @empty <div class="wa-empty">No upcoming renewals available.</div> @endforelse
-        </section></div>
-        <div class="wa-detail-grid">
-            <section class="wa-detail"><h3>Recent orders</h3><p>Latest five orders</p><div class="wa-orders-head"><span>Customer / product</span><span>Amount / status</span><span>Created</span></div>
+      <section class="wa-detail"><h3>Recent orders</h3><p>Latest five orders</p><div class="wa-orders-head"><span>Customer / product</span><span>Amount / status</span><span>Created</span></div>
                 @forelse($recentOrders as $order)
                     <div class="wa-order-row">
                         <div><strong>@if(isset($orderLinks[$order->getKey()]))<a class="wa-order-link" href="{{ $orderLinks[$order->getKey()] }}">Order #{{ $order->getKey() }}</a>@else Order #{{ $order->getKey() }} @endif · {{ $order->user?->name ?? 'Unknown customer' }}</strong><small>{{ $order->services->map(fn ($service) => $service->product?->name ?? 'Unknown product')->unique()->implode(', ') ?: 'No services' }}</small></div>
@@ -41,7 +29,17 @@
                     <div class="wa-empty">No orders available to display.</div>
                 @endforelse
             </section>
-            <section class="wa-detail"><h3>Subscription breakdown</h3><p>Services grouped by current status</p>
+    </div>
+    <aside class="wa-v10-rail" aria-label="Customer and subscription activity">
+      <section class="wa-detail"><h3>Customer growth</h3><p>New registrations · last 14 days</p><strong class="wa-growth-total">{{ array_sum(array_column($growth, 'count')) }} <small>new customers</small></strong>
+                @if(count($growth))
+                    @php $peak = max(1, max(array_column($growth, 'count'))); @endphp
+                    <div class="wa-growth" role="img" aria-label="{{ array_sum(array_column($growth,'count')) }} new customers">
+                    @foreach($growth as $day)<div title="{{ $day['label'] }}: {{ $day['count'] }}"><span>{{ $day['count'] }}</span><i style="height:{{ max(2, 70 * $day['count'] / $peak) }}px"></i><small>{{ $loop->first || $loop->last ? $day['label'] : '' }}</small></div>@endforeach
+                    </div>
+                @else <p>No customer data available.</p> @endif
+            </section>
+      <section class="wa-detail"><h3>Subscription breakdown</h3><p>Services grouped by current status</p>
                 @php
                     $total = (int) $serviceBreakdown->sum('total');
                     $offset = 0;
@@ -70,6 +68,12 @@
                     </div>
                 </div>
             </section>
-        </div>
-    </div>
+      <section class="wa-detail wa-attention"><div class="wa-renew-head"><div><h3>Renewal queue</h3><p>Active services due in the next 30 days · first eight</p></div><span>{{ $overdue }} past due</span></div>
+            @forelse($renewals as $service)
+                <div class="wa-order-row"><div><strong>{{ $service->product?->name ?? 'Service' }} #{{ $service->getKey() }}</strong><small>{{ $service->user?->name ?? 'Unknown customer' }}</small></div><strong>{{ number_format((float) $service->price * $service->quantity, 2) }} {{ $service->currency_code }}</strong><small>{{ $service->expires_at?->format('d M Y') }}</small></div>
+            @empty <div class="wa-empty">No upcoming renewals available.</div> @endforelse
+        </section>
+    </aside>
+  </div>
+</div>
 </x-filament-widgets::widget>
