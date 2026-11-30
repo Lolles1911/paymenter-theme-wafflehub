@@ -35,6 +35,12 @@ class Dashboard extends BaseDashboard
                     ->url($class::getUrl('index'));
             }
         }
+        foreach (['UserResource' => 'New user', 'OrderResource' => 'New order', 'InvoiceResource' => 'New invoice'] as $resource => $label) {
+            $class = 'App\\Admin\\Resources\\' . $resource;
+            if (class_exists($class) && $class::canAccess() && $class::canCreate() && isset($class::getPages()['create'])) {
+                $actions[] = \Filament\Actions\Action::make('create' . $resource)->label($label)->icon('heroicon-o-plus')->url($class::getUrl('create'));
+            }
+        }
         return $actions;
     }
 

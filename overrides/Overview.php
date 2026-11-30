@@ -22,7 +22,7 @@ class Overview extends BaseWidget
         $orderResource = 'App\\Admin\\Resources\\OrderResource';
         $serviceResource = 'App\\Admin\\Resources\\ServiceResource';
         if (class_exists($orderResource) && $orderResource::canAccess() && $orderResource::canViewAny()) {
-            $orders = $orderResource::getEloquentQuery()->latest('created_at')->limit(5)->get();
+            $orders = $orderResource::getEloquentQuery()->with(['user', 'services.product'])->latest('created_at')->limit(5)->get();
         }
         if (class_exists($serviceResource) && $serviceResource::canAccess() && $serviceResource::canViewAny()) {
             $services = $serviceResource::getEloquentQuery()->selectRaw('status, count(*) as total')->groupBy('status')->get();
@@ -35,10 +35,14 @@ class Overview extends BaseWidget
     protected function getStats(): array
     {
         $revenue = InvoiceTransaction::query()
-            ->where('status', InvoiceTransactionStatus::Succeeded)
+            ->where('invoice_transactions.status', InvoiceTransactionStatus::Succeeded)
             ->where('is_credit_transaction', false)
-            ->where('created_at', '>=', now()->subDays(30))
-            ->sum('amount');
+            ->where('invoice_transactions.created_at', '>=', now()->subDays(30))
+            ->join('invoices', 'invoices.id', '=', 'invoice_transactions.invoice_id')
+            ->selectRaw('invoices.currency_code, SUM(invoice_transactions.amount) as total')
+            ->groupBy('invoices.currency_code')->pluck('total', 'currency_code')
+            ->map(fn ($amount, $currency) => number_format((float) $amount, 2) . ' ' . $currency)->implode(' / ');
+        $revenue = $revenue ?: '0';
 
         $stats = [
             Stat::make('Revenue', $revenue)
@@ -62,7 +66,7 @@ class Overview extends BaseWidget
         ];
         foreach (['InvoiceResource', 'ServiceResource', 'TicketResource', 'InvoiceResource', 'OrderResource', 'UserResource'] as $index => $resource) {
             $class = 'App\\Admin\\Resources\\' . $resource;
-            if (class_exists($class) && $class::canAccess()) {
+            if (class_exists($class) && $class::canAccess() && $class::canViewAny()) {
                 $stats[$index]->url($class::getUrl('index'));
             }
         }

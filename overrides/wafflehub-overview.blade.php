@@ -2,16 +2,20 @@
     <div class="wa-studio" wire:poll.60s>
         <div class="wa-metrics">
             @foreach($metrics as $metric)
-                <div class="wa-metric wa-metric-{{ $loop->index }}">
+                @if($metric->getUrl())<a href="{{ $metric->getUrl() }}" class="wa-metric wa-metric-{{ $loop->index }}">@else<div class="wa-metric wa-metric-{{ $loop->index }}">@endif
                     <div class="wa-metric-top"><span>{{ $metric->getLabel() }}</span><span class="wa-metric-icon" aria-hidden="true">@svg(['heroicon-o-banknotes','heroicon-o-server-stack','heroicon-o-chat-bubble-left-right','heroicon-o-document-text','heroicon-o-shopping-bag','heroicon-o-users'][$loop->index])</span></div>
                     <strong>{{ $metric->getValue() }}</strong><small>{{ $metric->getDescription() }}</small>
-                </div>
+                @if($metric->getUrl())</a>@else</div>@endif
             @endforeach
         </div>
         <div class="wa-detail-grid">
             <section class="wa-detail"><h3>Recent orders</h3><p>Latest five orders</p>
                 @forelse($recentOrders as $order)
-                    <div class="wa-data-row"><strong>Order #{{ $order->getKey() }}</strong><span>{{ $order->created_at?->format('d M Y · H:i') }}</span></div>
+                    <div class="wa-order-row">
+                        <div><strong>Order #{{ $order->getKey() }} · {{ $order->user?->name ?? 'Unknown customer' }}</strong><small>{{ $order->services->map(fn ($service) => $service->product?->name ?? 'Unknown product')->unique()->implode(', ') ?: 'No services' }}</small></div>
+                        <div><strong>{{ number_format((float) $order->total, 2) }} {{ $order->currency_code }}</strong><small>{{ $order->services->map(fn ($service) => ucfirst($service->status instanceof \BackedEnum ? $service->status->value : $service->status))->unique()->implode(' / ') ?: 'No services' }}</small></div>
+                        <small>{{ $order->created_at?->format('d M · H:i') }}</small>
+                    </div>
                 @empty
                     <div class="wa-empty">No orders available to display.</div>
                 @endforelse

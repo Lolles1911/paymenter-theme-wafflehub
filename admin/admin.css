@@ -1,4 +1,4 @@
-/* WaffleHub Admin 4.0.0 — Operations Studio / Filament 5 */
+/* WaffleHub Admin 5.0.0 — Filament 5 */
 html.dark .fi-body{--studio-bg:#0c1019;--studio-panel:#151c2a;--studio-line:#303c50;--studio-text:#e8eef9;--studio-muted:#aab8cf;--studio-accent:#a99aff;background:var(--studio-bg);color-scheme:dark}
 html.dark :is(.fi-topbar,.fi-sidebar,.fi-sidebar-header,.fi-topbar nav){background:#111725;border-color:var(--studio-line)}
 html.dark .fi-topbar{box-shadow:0 1px 0 var(--studio-line)}
@@ -89,3 +89,5 @@ html.dark .fi-sidebar-item-label{font-size:13px;font-weight:550}
 .wa-legend{flex:1;min-width:0}
 .wa-data-row{padding:8px 0}
 @media(max-width:767px){html.dark .fi-body .fi-main{padding-top:16px!important}.wa-metric{padding:10px}.wa-metric-top{flex-wrap:wrap}}
+
+.wa-metric{text-decoration:none;min-width:0}.wa-metric strong{overflow-wrap:anywhere}a.wa-metric:hover{background:#263149;border-color:#a99aff}a.wa-metric:focus-visible{outline:2px solid #b5a5ff;outline-offset:3px}.wa-order-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #303c50}.wa-order-row small{display:block;color:#aab8cf;font-size:12px;overflow-wrap:anywhere}.wa-order-row strong{font-size:13px}.wa-order-row>div{min-width:0}.wa-order-row>small{text-align:right}.wa-detail h3{font-size:15px}.fi-wi-chart-text-color{color:#aab8cf!important}@media(max-width:767px){.wa-order-row{grid-template-columns:1fr 1fr}.wa-order-row>small{text-align:left;grid-column:1/-1}}
