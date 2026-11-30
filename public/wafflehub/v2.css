@@ -158,3 +158,25 @@ body.wh-v2 { --wh-surface:#181c22; --wh-line:#303741; --wh-accent:#60a5fa; backg
 .wh-v2 main table th {background:#20252d;text-align:start}
 .wh-v2 main table td,.wh-v2 main table th {border-bottom:1px solid #303741}
 @media(max-width:760px){.wh-v2 .hub-product-detail{grid-template-columns:1fr}}
+
+/* dev.6: customer workspace */
+.wh-v2 .hub-page {padding-top:28px;padding-bottom:32px}
+.wh-v2 .hub-login {max-width:460px}
+.wh-v2 .hub-record {padding:20px;transition:border-color .15s,background .15s}
+.wh-v2 .hub-record:hover {border-color:#60a5fa;background:#202a35}
+.wh-v2 .hub-record .font-medium {font-size:17px}
+.wh-v2 .hub-status {display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 9px}
+.wh-v2 .hub-cart-item,.wh-v2 .hub-checkout-fields,.wh-v2 .hub-order-summary,.wh-v2 .hub-account-fields {padding:24px}
+.wh-v2 .hub-order-summary {border-top:3px solid #60a5fa;align-self:start;gap:16px}
+.wh-v2 .hub-cart-item {flex-wrap:wrap;gap:16px}
+.wh-v2 .hub-invoice-paper {padding:clamp(20px,4vw,48px)}
+.wh-v2 .hub-support-thread {padding:clamp(16px,3vw,28px)}
+.wh-v2 .hub-support-thread h1 {margin-bottom:24px}
+.wh-v2 .hub-support-thread [wire\\:poll\\.10s] {padding:12px;background:#101216;border-radius:12px}
+.wh-v2 .hub-ticket-create {background:#181c22;border:1px solid #303741;border-radius:16px;padding:24px;margin-top:24px}
+.wh-v2 .hub-account-fields {margin-top:20px}
+.wh-v2 .hub-topnav {background:#181c22;border-bottom:1px solid #303741}
+.wh-v2 .hub-sidebar {background:#15191f;overflow-y:auto;height:calc(100dvh - 64px);margin-top:64px}
+.wh-v2 .hub-sidebar .hub-side-profile {background:#20252d;border-radius:10px}
+@media(min-width:900px){.wh-v2 .hub-order-summary {position:sticky;top:88px}}
+@media(max-width:640px){.wh-v2 .hub-ticket-fields {grid-template-columns:1fr}.wh-v2 .hub-ticket-fields > .col-span-2 {grid-column:1}.wh-v2 .hub-cart-item > div {max-width:100%}.wh-v2 .hub-cart-item > div:last-child {align-items:start}.wh-v2 .hub-cart-item > div:last-child > div {flex-wrap:wrap}}
