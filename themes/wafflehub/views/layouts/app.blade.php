@@ -18,6 +18,7 @@
     @vite(['themes/default/js/app.js'], 'default')
     @vite(['themes/' . config('settings.theme') . '/css/app.css'], config('settings.theme'))
     @include('layouts.colors')
+    <link rel="stylesheet" href="{{ asset('wafflehub/v2.css') }}?v=2.0.0-dev.1">
 
     @if (config('settings.favicon'))
     <link rel="icon" href="{{ Storage::url(config('settings.favicon')) }}">
@@ -44,7 +45,7 @@
 </head>
 
 {{-- WaffleHub: dark only, so no light/dark switching; "theme" stays defined for anything that reads it. --}}
-<body class="dark w-full bg-background text-base min-h-screen flex flex-col antialiased {{ theme('motion', true) ? 'ag-motion' : '' }}"
+<body class="wh-v2 dark w-full bg-background text-base min-h-screen flex flex-col antialiased {{ theme('motion', true) ? 'ag-motion' : '' }}"
     x-cloak
     x-data="{ theme: 'dark', isDark: true }"
 >

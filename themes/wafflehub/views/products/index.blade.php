@@ -1,5 +1,5 @@
 {{-- WaffleHub: a category page. The heading across the top, the categories as a menu on the left, the products as cards. Same data as the default theme's. --}}
-<div class="container mt-14">
+<div class="container mt-14 wh-catalog">
     <header class="max-w-3xl">
         <h1 class="text-3xl md:text-4xl font-bold">{{ $category->name }}</h1>
         @if ($category->description)

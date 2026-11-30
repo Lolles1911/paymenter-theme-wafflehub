@@ -13,7 +13,7 @@
     // Set by the Paywarr (Wizarr) extension when only Discord members may see the shop.
     $shopLocked = app()->bound('wizarr.shopLocked') && app('wizarr.shopLocked');
 @endphp
-<div>
+<div class="wh-home">
     {{-- Hero: the headline over a wall of posters --------------------------}}
     <section class="relative overflow-hidden ag-hero">
         <x-poster-wall />
@@ -63,34 +63,9 @@
         </div>
     </section>
 
-    {{-- How it works --------------------------------------------------------}}
-    @if (theme('show_steps', true))
-    <section class="container py-10">
-        <h2 class="text-2xl md:text-3xl font-bold">{{ __('wafflehub::home.steps_title') }}</h2>
-        <ol class="mt-8 grid md:grid-cols-3 gap-5">
-            @foreach ([
-                ['icon' => 'ri-shopping-bag-3-line', 'title' => __('wafflehub::home.step1_title'), 'text' => __('wafflehub::home.step1_text')],
-                ['icon' => 'ri-mail-open-line', 'title' => __('wafflehub::home.step2_title'), 'text' => __('wafflehub::home.step2_text')],
-                ['icon' => 'ri-tv-2-line', 'title' => __('wafflehub::home.step3_title'), 'text' => __('wafflehub::home.step3_text')],
-            ] as $i => $step)
-            <li class="glass rounded-2xl p-6">
-                <div class="flex items-center justify-between">
-                    <span class="ag-icon">
-                        <x-dynamic-component :component="$step['icon']" class="size-6" />
-                    </span>
-                    <span class="text-3xl font-bold text-muted/40">0{{ $i + 1 }}</span>
-                </div>
-                <h3 class="mt-5 text-lg font-semibold">{{ $step['title'] }}</h3>
-                <p class="mt-1.5 text-muted">{{ $step['text'] }}</p>
-            </li>
-            @endforeach
-        </ol>
-    </section>
-    @endif
-
     {{-- Products (hidden while the shop is for Discord members only) -------}}
     @if ($categories->isNotEmpty() && !$shopLocked)
-    <section id="subscriptions" class="container py-10 scroll-mt-24">
+    <section id="subscriptions" class="wh-section scroll-mt-24">
         <h2 class="text-2xl md:text-3xl font-bold">{{ __('wafflehub::home.subscriptions') }}</h2>
 
         <div class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -121,6 +96,31 @@
             </a>
             @endforeach
         </div>
+    </section>
+    @endif
+
+    {{-- How it works --------------------------------------------------------}}
+    @if (theme('show_steps', true))
+    <section class="wh-section wh-steps">
+        <h2 class="text-2xl md:text-3xl font-bold">{{ __('wafflehub::home.steps_title') }}</h2>
+        <ol class="mt-8 grid md:grid-cols-3 gap-5">
+            @foreach ([
+                ['icon' => 'ri-shopping-bag-3-line', 'title' => __('wafflehub::home.step1_title'), 'text' => __('wafflehub::home.step1_text')],
+                ['icon' => 'ri-mail-open-line', 'title' => __('wafflehub::home.step2_title'), 'text' => __('wafflehub::home.step2_text')],
+                ['icon' => 'ri-tv-2-line', 'title' => __('wafflehub::home.step3_title'), 'text' => __('wafflehub::home.step3_text')],
+            ] as $i => $step)
+            <li class="glass rounded-2xl p-6">
+                <div class="flex items-center justify-between">
+                    <span class="ag-icon">
+                        <x-dynamic-component :component="$step['icon']" class="size-6" />
+                    </span>
+                    <span class="text-3xl font-bold text-muted/40">0{{ $i + 1 }}</span>
+                </div>
+                <h3 class="mt-5 text-lg font-semibold">{{ $step['title'] }}</h3>
+                <p class="mt-1.5 text-muted">{{ $step['text'] }}</p>
+            </li>
+            @endforeach
+        </ol>
     </section>
     @endif
 

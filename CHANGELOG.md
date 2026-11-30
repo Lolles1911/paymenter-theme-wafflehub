@@ -1,3 +1,9 @@
+# V2 development preview
+
+- Cinematic hero, subscriptions before onboarding, solid surfaces, revised typography, navigation, product pricing and authentication styling.
+- Existing checkout, Discord hooks and theme settings retained. V2 CSS ships as a standalone asset; no Node build required for these changes.
+- Live Paymenter verification pending.
+
 # Changelog
 
 What changed in the WaffleHub theme. The theme has no version number of its
