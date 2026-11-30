@@ -23,7 +23,7 @@ class Overview extends BaseWidget
             ->where('created_at', '>=', now()->subDays(30))
             ->sum('amount');
 
-        return [
+        $stats = [
             Stat::make('Revenue', $revenue)
                 ->description('Successful payments · last 30 days')
                 ->descriptionIcon('heroicon-m-banknotes')
@@ -43,6 +43,13 @@ class Overview extends BaseWidget
             Stat::make('Registered users', User::query()->count())
                 ->description('Registered user accounts')->descriptionIcon('heroicon-m-users')->color('gray'),
         ];
+        foreach (['InvoiceResource', 'ServiceResource', 'TicketResource', 'InvoiceResource', 'OrderResource', 'UserResource'] as $index => $resource) {
+            $class = 'App\\Admin\\Resources\\' . $resource;
+            if (class_exists($class) && $class::canAccess()) {
+                $stats[$index]->url($class::getUrl('index'));
+            }
+        }
+        return $stats;
     }
 
     public static function canView(): bool

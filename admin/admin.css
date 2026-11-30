@@ -1,4 +1,4 @@
-/* WaffleHub Admin 2.0.0-beta.5 — Filament 5 */
+/* WaffleHub Admin 3.0.0-alpha.1 — Filament 5 */
 html.dark .fi-body {
  --color-background: 220 20% 7%; --color-background-secondary: 218 19% 12%;
  --wa-panel:#171e29; --wa-border:#2b3747; --wa-muted:#aab8ca;
@@ -127,4 +127,14 @@ html.dark .fi-wi-chart canvas{max-height:280px!important}
  html.dark .fi-body .fi-wi-stats-overview-stat{min-height:96px!important;padding:14px!important}
  html.dark .fi-wi-chart .fi-wi-chart-canvas-ctn{height:210px!important;max-height:210px!important}
  html.dark .fi-wi-chart canvas{max-height:210px!important}
+}
+
+/* 3.0: compact metric strip, responsive native grid and actionable cards */
+html.dark .fi-body .fi-wi-stats-overview-stat{min-height:110px!important;padding:16px!important;background:#152235!important}
+html.dark a.fi-wi-stats-overview-stat:hover{background:#203650!important;outline:1px solid #75b8ff}
+html.dark .fi-body .fi-header{padding-block:8px!important}
+html.dark .fi-body .fi-wi-stats-overview-stat-value{font-size:2rem!important}
+html.dark .fi-sidebar-item-button{margin-inline:8px}
+@media(min-width:1600px){
+html.dark .fi-wi-stats-overview :has(> .fi-wi-stats-overview-stat){grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}
 }
