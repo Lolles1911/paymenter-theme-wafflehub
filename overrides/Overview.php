@@ -27,7 +27,43 @@ class Overview extends BaseWidget
         if (class_exists($serviceResource) && $serviceResource::canAccess() && $serviceResource::canViewAny()) {
             $services = $serviceResource::getEloquentQuery()->selectRaw('status, count(*) as total')->groupBy('status')->get();
         }
-        return ['metrics' => $this->getStats(), 'recentOrders' => $orders, 'serviceBreakdown' => $services];
+        $mrr = []; $renewals = collect(); $overdue = 0; $growth = []; $orderLinks = [];
+        if ($serviceResource::canAccess() && $serviceResource::canViewAny()) {
+            $active = $serviceResource::getEloquentQuery()->where('status', 'active');
+            foreach ((clone $active)->with('plan')->lazyById(200) as $service) {
+                $plan = $service->plan;
+                if (!$plan || in_array($plan->type, ['free', 'one-time'], true)) continue;
+                $amount = self::monthlyAmount((float) $service->price * $service->quantity, $plan->billing_unit, $plan->billing_period);
+                $currency = $service->currency_code;
+                $mrr[$currency] = ($mrr[$currency] ?? 0) + $amount;
+            }
+            $renewals = (clone $active)->whereBetween('expires_at', [today(), today()->addDays(30)])->with(['user','product'])->orderBy('expires_at')->limit(8)->get();
+            $overdue = (clone $active)->where('expires_at', '<', today())->count();
+        }
+        foreach ($orders as $order) {
+            if ($orderResource::canEdit($order)) $orderLinks[$order->getKey()] = $orderResource::getUrl('edit', ['record' => $order]);
+        }
+        $userResource = 'App\\Admin\\Resources\\UserResource';
+        if ($userResource::canAccess() && $userResource::canViewAny()) {
+            $counts = $userResource::getEloquentQuery()->where('created_at', '>=', today()->subDays(13))->selectRaw('DATE(created_at) as day, COUNT(*) as total')->groupByRaw('DATE(created_at)')->pluck('total','day');
+            for ($i = 13; $i >= 0; $i--) {
+                $day = today()->subDays($i);
+                $growth[] = ['label'=>$day->format('d M'), 'count'=>(int) ($counts[$day->toDateString()] ?? 0)];
+            }
+        }
+        return ['mrr'=>$mrr,'renewals'=>$renewals,'overdue'=>$overdue,'growth'=>$growth,'orderLinks'=>$orderLinks,'metrics' => $this->getStats(), 'recentOrders' => $orders, 'serviceBreakdown' => $services];
+    }
+
+    public static function monthlyAmount(float $price, ?string $unit, ?int $period): float
+    {
+        if (!$period || $period < 1) return 0;
+        return match ($unit) {
+            'day' => $price * 365 / 12 / $period,
+            'week' => $price * 365 / 7 / 12 / $period,
+            'month' => $price / $period,
+            'year' => $price / 12 / $period,
+            default => 0,
+        };
     }
 
     protected ?string $pollingInterval = '60s';

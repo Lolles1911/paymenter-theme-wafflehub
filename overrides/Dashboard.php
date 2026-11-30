@@ -41,7 +41,7 @@ class Dashboard extends BaseDashboard
                 $actions[] = \Filament\Actions\Action::make('create' . $resource)->label($label)->icon('heroicon-o-plus')->url($class::getUrl('create'));
             }
         }
-        return $actions;
+        return $actions ? [\Filament\Actions\ActionGroup::make($actions)->label('Quick actions')->icon('heroicon-o-bolt')->button()] : [];
     }
 
     public function getColumns(): int|array
