@@ -1,4 +1,4 @@
-/* WaffleHub Admin 6.0.0 — Filament 5 */
+/* WaffleHub Admin 7.0.0 — Filament 5 */
 html.dark .fi-body{--studio-bg:#0c1019;--studio-panel:#151c2a;--studio-line:#303c50;--studio-text:#e8eef9;--studio-muted:#aab8cf;--studio-accent:#a99aff;background:var(--studio-bg);color-scheme:dark}
 html.dark :is(.fi-topbar,.fi-sidebar,.fi-sidebar-header,.fi-topbar nav){background:#111725;border-color:var(--studio-line)}
 html.dark .fi-topbar{box-shadow:0 1px 0 var(--studio-line)}
@@ -93,3 +93,25 @@ html.dark .fi-sidebar-item-label{font-size:13px;font-weight:550}
 .wa-metric{text-decoration:none;min-width:0}.wa-metric strong{overflow-wrap:anywhere}a.wa-metric:hover{background:#263149;border-color:#a99aff}a.wa-metric:focus-visible{outline:2px solid #b5a5ff;outline-offset:3px}.wa-order-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #303c50}.wa-order-row small{display:block;color:#aab8cf;font-size:12px;overflow-wrap:anywhere}.wa-order-row strong{font-size:13px}.wa-order-row>div{min-width:0}.wa-order-row>small{text-align:right}.wa-detail h3{font-size:15px}.fi-wi-chart-text-color{color:#aab8cf!important}@media(max-width:767px){.wa-order-row{grid-template-columns:1fr 1fr}.wa-order-row>small{text-align:left;grid-column:1/-1}}
 
 .wa-finance-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wa-finance{background:linear-gradient(125deg,#30294b,#151c2a 80%)}.wa-finance-values{display:flex;gap:32px;flex-wrap:wrap;margin:14px 0}.wa-finance-values small,.wa-finance-values strong{display:block}.wa-finance-values strong{font-size:26px;font-weight:750}.wa-finance-values small{color:#c3cee0}.wa-growth{display:flex;align-items:end;gap:5px;height:110px}.wa-growth>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;font-size:10px;color:#c3cee0}.wa-growth i{display:block;width:75%;background:#a99aff;border-radius:4px 4px 0 0}.wa-growth small{height:16px;white-space:nowrap}.wa-renew-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.wa-renew-head>span{color:#ffc66d;font-size:12px}.wa-order-link{color:#c5b7ff;text-decoration:underline}html.dark .fi-sidebar-nav{padding-inline:10px!important}html.dark .fi-sidebar-item-button{min-height:34px!important}html.dark .fi-sidebar-group-label{color:#c5b7ff!important}html.dark .fi-sidebar-item-button .fi-icon{color:#aab8cf}html.dark .fi-sidebar-item.fi-active .fi-icon{color:#d8ceff!important}html.dark .fi-sidebar{background:linear-gradient(180deg,#191d30,#111725 65%)}@media(max-width:767px){.wa-finance-grid{grid-template-columns:1fr}.wa-finance-values{gap:16px}}
+
+/* Admin 7: compact asymmetric command workspace */
+.wa-command-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.wa-command-grid .wa-finance-grid{grid-template-columns:1fr 1fr;min-width:0}
+.wa-command-grid .wa-detail{min-width:0}
+.wa-attention{max-height:300px;overflow:auto}
+.wa-attention .wa-order-row{grid-template-columns:1fr auto}
+.wa-attention .wa-order-row>small{grid-column:1/-1;text-align:left}
+.wa-growth-total{display:block;font-size:26px;line-height:1.2;margin-top:8px}
+.wa-growth-total small{font-size:11px;font-weight:400;color:#aab8cf}
+.wa-finance-zero{padding:10px 0}.wa-finance-zero strong{font-size:32px}
+.wa-finance .wa-eyebrow{color:#c5b7ff;font-size:10px}
+.wa-growth{height:94px}.wa-growth i{max-width:22px}
+.wa-metric{border-top:1px solid #39465c;border-left:3px solid var(--accent);border-radius:10px}
+.wa-metric strong{font-size:clamp(23px,2vw,32px)}
+.wa-detail-grid{grid-template-columns:2fr 1fr}
+html.dark .fi-sidebar-nav{padding-inline:16px!important;box-sizing:border-box}
+html.dark .fi-sidebar .fi-sidebar-item-button{margin-inline:0;padding-inline:12px!important}
+html.dark .fi-sidebar-group-label{letter-spacing:.08em}
+html.dark .fi-body .fi-main{padding-top:16px!important}
+@media(max-width:1250px){.wa-command-grid{grid-template-columns:1fr}.wa-attention{max-height:none}}
+@media(max-width:767px){.wa-command-grid .wa-finance-grid,.wa-detail-grid{grid-template-columns:1fr}.wa-growth{gap:2px}}
