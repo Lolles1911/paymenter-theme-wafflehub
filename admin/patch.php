@@ -7,10 +7,13 @@ $marker = '/* WaffleHub Admin stylesheet */';
 $anchor = 'return Blade::render(File::get($pathToUse));';
 $replacement = <<<'CODE'
 return Blade::render(File::get($pathToUse))
-                        . '<link rel="stylesheet" href="' . e(asset('wafflehub-admin/admin.css')) . '?v=interactive.1">' . '<script defer src="' . e(asset('wafflehub-admin/interactive.js')) . '?v=1"></script>';
+                        . '<link rel="stylesheet" href="' . e(asset('wafflehub-admin/admin.css')) . '?v=interactive.2">' . '<script defer src="' . e(asset('wafflehub-admin/interactive.js')) . '?v=2"></script>';
 CODE;
 if (str_contains($s, $marker)) {
-    if (str_contains($s, 'wafflehub-admin/interactive.js')) exit(0);
+    if (str_contains($s, 'wafflehub-admin/interactive.js')) {
+        $updated = str_replace(["?v=interactive.1", "interactive.js')) . '?v=1"], ["?v=interactive.2", "interactive.js')) . '?v=2"], $s);
+        exit($updated === $s || file_put_contents($p, $updated, LOCK_EX) !== false ? 0 : 1);
+    }
     $needle = "e(asset('wafflehub-admin/admin.css')) . '?v=1.0.0-dev.1\">';";
     $replacementTail = "e(asset('wafflehub-admin/admin.css')) . '?v=interactive.1\">' . '<script defer src=\"' . e(asset('wafflehub-admin/interactive.js')) . '?v=1\"></script>';";
     if (substr_count($s, $needle) !== 1) { fwrite(STDERR, "Existing hook differs; refusing patch\n"); exit(1); }

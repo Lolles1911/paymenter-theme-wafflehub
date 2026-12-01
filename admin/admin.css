@@ -374,3 +374,16 @@ html.wa-compact .fi-sidebar-item-button{min-height:29px!important;padding-block:
 html.wa-compact .wa-v10 .wa-detail{padding:10px}
 @media(max-width:767px){.wa-tools{display:none}}
 @media(prefers-reduced-motion:no-preference){.wa-metric,.wa-tools button{transition:background .18s,border-color .18s}}
+
+.wa-user-hidden{display:none!important}
+.wa-pins{display:flex;gap:6px;align-items:center}
+.wa-pins a{font-size:12px;color:#b9d4ff;padding:6px 9px;border-radius:7px;background:#1c2b40;white-space:nowrap}
+#wa-workspace{position:fixed;inset:0;margin:8vh auto auto;width:min(520px,92vw);max-height:80vh;overflow:auto;background:#121a28;color:#eef4ff;border:1px solid #405675;border-radius:16px;padding:22px}
+#wa-workspace::backdrop{background:#070d18b8}
+#wa-workspace h2{font-size:22px;font-weight:700}
+#wa-workspace h3{margin-top:20px;font-weight:700}
+#wa-workspace p{color:#aabbd4;margin:8px 0}
+#wa-workspace label{display:flex;align-items:center;gap:12px;padding:9px;border-bottom:1px solid #29364a}
+#wa-workspace input{accent-color:#91b9ff}
+#wa-workspace button{padding:8px 14px;border:1px solid #405675;border-radius:8px;background:#243b5a;margin:8px 0}
+@media(max-width:1300px){.wa-pins{display:none}}
