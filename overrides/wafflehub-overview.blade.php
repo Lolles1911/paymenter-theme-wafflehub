@@ -133,7 +133,12 @@
         $mediaCards['Tracearr servers online'] = is_array($serverRows) ? collect($serverRows)->where('status','up')->count() : null;
       @endphp
       @foreach($mediaCards as $label=>$value)
-        <section class="wa-detail wa-extra-widget"><h3>{{ $label }}</h3><strong class="wa-extra-value">{{ $value ?? '—' }}</strong><p>{{ $value === null ? 'Data unavailable or integration not configured' : 'Paywarr / Tracearr · server data' }}</p></section>
+        <section class="wa-detail wa-extra-widget wa-media-tile" data-tone="{{ $value === null ? 'unavailable' : (str_contains($label,'online') ? 'online' : (str_contains($label,'Plex') ? 'plex' : 'blue')) }}">
+<div class="wa-tile-head"><h3>{{ $label }}</h3><span class="wa-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+@if(str_contains($label,'online')) <rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h2M7 17.5h2"/>
+@elseif(str_contains($label,'stream')) <circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>
+@else <rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/> @endif
+</svg></span></div><strong class="wa-extra-value">{{ $value ?? '—' }}</strong><div class="wa-tile-status"><i></i>{{ $value === null ? 'Data unavailable' : (str_contains($label,'online') ? 'Reported online' : 'Latest server snapshot') }}</div></section>
       @endforeach
     @endif
     <section class="wa-detail wa-extra-widget"><h3>Dashboard refresh</h3><strong class="wa-extra-value">{{ now()->format('H:i:s') }}</strong><p>Last server render · {{ now()->format('d M Y') }}</p></section>
