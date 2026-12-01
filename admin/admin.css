@@ -505,3 +505,25 @@ html.wa-compact .wa-v10 .wa-detail{padding:10px}
 #wa-studio-editor button{transition:background .18s,border-color .18s,box-shadow .18s}
 #wa-studio-editor button:hover{border-color:#91b9ff;box-shadow:0 0 12px #91b9ff20}
 @media(prefers-reduced-motion:reduce){#wa-studio-editor *, .wa-v10 *{animation:none!important;transition:none!important}}
+
+/* Professional studio */
+#wa-studio-editor .wa-studio-body{grid-template-columns:260px minmax(0,1fr) 250px}
+#wa-studio-editor .wa-studio-source{position:relative;padding:13px 14px 13px 44px;min-height:84px;border-radius:12px;background:linear-gradient(135deg,#1c3048,#142033)}
+#wa-studio-editor .wa-studio-source::before{content:'▦';position:absolute;left:12px;top:15px;width:24px;height:24px;display:grid;place-items:center;border-radius:7px;background:#294361;color:#91b9ff}
+#wa-studio-editor .wa-studio-source[data-category=Media]::before{content:'▷';color:#55d9aa}
+#wa-studio-editor .wa-studio-source[data-category=Finance]::before{content:'$'}
+#wa-studio-editor .wa-studio-source[data-installed=true]{border-left:3px solid #55d9aa}
+#wa-studio-editor .wa-studio-source span{font-size:20px;line-height:1.1}
+#wa-studio-editor .wa-studio-source small:last-child{font-size:10px}
+#wa-studio-editor .wa-size-preset{display:flex;align-items:center;gap:12px;text-align:left}
+#wa-studio-editor .wa-size-preset::before{content:'';display:block;width:var(--wa-preset-width);max-width:48%;height:18px;border:1px solid #7194c1;border-radius:4px;background:#294361}
+#wa-studio-editor .wa-size-preset[aria-pressed=true]{border-color:#91b9ff;background:#223a58}
+#wa-studio-editor .wa-widget-controls{display:none!important}
+#wa-studio-editor.wa-studio-preview-mode .wa-studio-body{grid-template-columns:minmax(0,1fr)}
+#wa-studio-editor.wa-studio-preview-mode .wa-studio-body>aside,#wa-studio-editor.wa-studio-preview-mode .wa-studio-handle{display:none}
+#wa-studio-editor.wa-studio-preview-mode .wa-studio-body>main{background-image:none}
+#wa-studio-editor.wa-studio-preview-mode .grid-stack-item-content{outline:none!important;box-shadow:none!important}
+.wa-v10.wa-positioned{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-auto-rows:58px;gap:14px;align-items:stretch}
+.wa-v10.wa-positioned .wa-v10-heading{grid-row:1;grid-column:1/-1}
+.wa-v10.wa-positioned .wa-metric,.wa-v10.wa-positioned .wa-detail{min-height:0;overflow:auto;scrollbar-width:thin}
+@media(max-width:850px){.wa-v10.wa-positioned{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto}.wa-v10.wa-positioned .wa-metric,.wa-v10.wa-positioned .wa-detail{grid-column:1/-1!important;grid-row:auto!important}#wa-studio-editor .wa-studio-body{grid-template-columns:150px minmax(0,1fr) 140px}}
