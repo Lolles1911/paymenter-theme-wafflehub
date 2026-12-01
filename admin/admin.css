@@ -417,3 +417,5 @@ html.wa-compact .wa-v10 .wa-detail{padding:10px}
 .wa-builder .wa-detail[data-wa-size="2"]{grid-column:span 3}
 .wa-builder .wa-detail[data-wa-size="3"]{grid-column:1/-1}
 @media(max-width:650px){.wa-builder .wa-detail[data-wa-size],.wa-builder .wa-metric[data-wa-size="3"]{grid-column:1/-1}}
+
+.wa-editing .wa-metric,.wa-editing .wa-detail{cursor:grab;user-select:none;touch-action:manipulation}.wa-editing .wa-dragging{opacity:.45;cursor:grabbing}.wa-editing .wa-metric:hover,.wa-editing .wa-detail:hover{outline:2px solid #91b9ff}.wa-builder .wa-v10-heading{order:-1}
