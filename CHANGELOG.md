@@ -9,7 +9,7 @@
 What changed in the WaffleHub theme. The theme has no version number of its
 own: update with `git pull` and `install.sh` (see the README).
 
-## Unreleased
+## 2026-12-01
 
 - The member card in the sidebar opens account settings and supports keyboard navigation.
 

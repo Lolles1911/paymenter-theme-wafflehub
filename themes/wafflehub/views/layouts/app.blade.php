@@ -18,7 +18,7 @@
     @vite(['themes/default/js/app.js'], 'default')
     @vite(['themes/' . config('settings.theme') . '/css/app.css'], config('settings.theme'))
     @include('layouts.colors')
-    <link rel="stylesheet" href="{{ asset('wafflehub/v2.css') }}?v=2.0.0-dev.8">
+    <link rel="stylesheet" href="{{ asset('wafflehub/v2.css') }}?v=2.0.0-dev.9">
 
     @if (config('settings.favicon'))
     <link rel="icon" href="{{ Storage::url(config('settings.favicon')) }}">
