@@ -427,3 +427,40 @@ html.wa-compact .wa-v10 .wa-detail{padding:10px}
 #wa-builder-dialog.wa-library{width:min(1200px,96vw);max-height:90vh;margin:4vh auto auto;padding:24px}
 .wa-library header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.wa-library header h2{flex:1}.wa-library input[type=search]{width:100%;padding:12px;background:#0d111b;border:1px solid #405675;border-radius:9px;color:#eef4ff;margin:14px 0}
 .wa-library-body{display:grid;grid-template-columns:150px minmax(0,1fr) 260px;gap:16px;align-items:start}.wa-library-tabs,.wa-library-preview{display:grid;gap:8px}.wa-library-tabs button{text-align:left}.wa-library button[aria-pressed=true]{border-color:#91b9ff!important;background:#30496b!important}.wa-library-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.wa-library-card,.wa-library-preview{background:#182336;border:1px solid #344158;border-radius:12px;padding:12px}.wa-library-card{display:grid;gap:8px}.wa-library-sample{background:#0d1521;border:1px solid #29384e;border-radius:8px;padding:12px;min-height:88px;overflow:hidden}.wa-library-sample small{display:block;color:#aabbd4}.wa-library-sample strong{display:block;color:#e5efff;font-size:23px;overflow-wrap:anywhere}.wa-library-bars{display:flex;align-items:end;gap:3px;height:72px}.wa-library-bars i{flex:1;background:#91b9ff;border-radius:2px}.wa-library-sizes{display:flex;gap:4px;flex-wrap:wrap}.wa-library-preview h3{font-weight:700;font-size:18px}@media(max-width:850px){.wa-library-body{grid-template-columns:1fr}.wa-library-tabs{display:flex;flex-wrap:wrap}}
+
+/* Widget Library 2.1 — midnight studio */
+#wa-builder-dialog.wa-library{box-sizing:border-box;width:min(1440px,96vw);max-width:96vw;max-height:92dvh;margin:4vh auto auto;padding:28px;background:#0d1420;color:#e5edf9;border:1px solid #293b53;border-radius:22px;box-shadow:0 32px 100px #0009;font-family:inherit}
+#wa-builder-dialog.wa-library::backdrop{background:#050a14b8;backdrop-filter:blur(7px)}
+#wa-builder-dialog.wa-library header{padding-bottom:18px;border-bottom:1px solid #243247;gap:16px}
+#wa-builder-dialog.wa-library h2{font-size:28px;letter-spacing:-.045em;font-weight:750;margin:0;color:#f1f6ff}
+#wa-builder-dialog.wa-library header p{font-size:12px;color:#91a5bf;background:#172438;border:1px solid #293c56;padding:7px 12px;border-radius:30px}
+#wa-builder-dialog.wa-library input[type=search]{box-sizing:border-box;background:#101c2c;border:1px solid #30445e;border-radius:12px;padding:14px 18px;margin:20px 0;color:#e5edf9;outline:none}
+#wa-builder-dialog.wa-library input:focus{border-color:#91b9ff;box-shadow:0 0 0 3px #91b9ff20}
+#wa-builder-dialog.wa-library .wa-library-body{grid-template-columns:170px minmax(0,1fr) 285px;gap:22px}
+#wa-builder-dialog.wa-library button{font:inherit;font-size:12px;font-weight:600;min-height:36px;border:1px solid #30445e;background:#172438;color:#b9cce6;border-radius:9px;padding:8px 12px;transition:background .16s,border-color .16s,transform .16s;cursor:pointer}
+#wa-builder-dialog.wa-library button:hover{background:#253c5b;border-color:#7399d1}
+#wa-builder-dialog.wa-library button:focus-visible{outline:2px solid #91b9ff;outline-offset:2px}
+#wa-builder-dialog.wa-library .wa-library-tabs{gap:5px;border-right:1px solid #243247;padding-right:14px}
+#wa-builder-dialog.wa-library .wa-library-tabs button{border-color:transparent;background:transparent;text-align:left;color:#91a5bf;padding:11px 13px}
+#wa-builder-dialog.wa-library button[aria-pressed=true]{background:#223a58!important;border-color:#46688f!important;color:#c7deff!important}
+#wa-builder-dialog.wa-library .wa-library-cards{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
+#wa-builder-dialog.wa-library .wa-library-card{padding:12px;background:#141f30;border:1px solid #28394f;border-radius:16px;gap:9px;transition:transform .18s,border-color .18s,box-shadow .18s}
+#wa-builder-dialog.wa-library .wa-library-card:hover{transform:translateY(-2px);border-color:#557ba9;box-shadow:0 8px 24px #0003}
+#wa-builder-dialog.wa-library .wa-library-card:has(button[aria-pressed=true]){border-color:#91b9ff;box-shadow:0 0 0 1px #91b9ff44}
+#wa-builder-dialog.wa-library .wa-library-sample{min-height:118px;background:linear-gradient(145deg,#1d3049,#101a29 75%);border:1px solid #2e4562;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+#wa-builder-dialog.wa-library .wa-library-sample small{color:#a7bad4;font-size:11px;font-weight:500}
+#wa-builder-dialog.wa-library .wa-library-sample strong{font-size:clamp(22px,2vw,30px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.15}
+#wa-builder-dialog.wa-library .wa-library-card>button:first-of-type{text-align:left;background:transparent;border:0;padding:4px 2px;min-height:28px;font-size:14px;color:#e5edf9}
+#wa-builder-dialog.wa-library .wa-library-card>small{font-size:11px;color:#91a5bf;padding:0 3px}
+#wa-builder-dialog.wa-library .wa-library-card>button:last-child{width:100%;margin-top:4px}
+#wa-builder-dialog.wa-library .wa-library-preview{position:sticky;top:0;padding:18px;background:#111d2d;border:1px solid #30445e;border-radius:16px;gap:14px}
+#wa-builder-dialog.wa-library .wa-library-preview h3{font-size:20px;letter-spacing:-.025em;color:#eef4ff}
+#wa-builder-dialog.wa-library .wa-library-preview p{font-size:12px;color:#91a5bf}
+#wa-builder-dialog.wa-library .wa-library-preview>button{background:#91b9ff;color:#0d1728;border-color:#91b9ff}
+#wa-builder-dialog.wa-library .wa-library-sizes{display:flex;gap:5px}
+#wa-builder-dialog.wa-library .wa-library-sizes button{flex:1;padding:7px}
+#wa-builder-dialog.wa-library .wa-library-bars i{background:linear-gradient(#a7caff,#426caa);border-radius:4px 4px 1px 1px}
+#wa-builder-dialog.wa-library>button:last-child{margin-top:20px}
+@media(max-width:1100px){#wa-builder-dialog.wa-library .wa-library-body{grid-template-columns:135px minmax(0,1fr) 230px;gap:12px}#wa-builder-dialog.wa-library .wa-library-cards{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}}
+@media(max-width:850px){#wa-builder-dialog.wa-library{padding:16px}#wa-builder-dialog.wa-library .wa-library-body{grid-template-columns:1fr}#wa-builder-dialog.wa-library .wa-library-tabs{border:0;padding:0;display:flex;flex-wrap:wrap}#wa-builder-dialog.wa-library .wa-library-preview{position:static}}
+@media(prefers-reduced-motion:reduce){#wa-builder-dialog.wa-library *{transition:none!important;animation:none!important}}
