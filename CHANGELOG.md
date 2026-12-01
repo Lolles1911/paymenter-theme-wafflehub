@@ -9,6 +9,10 @@
 What changed in the WaffleHub theme. The theme has no version number of its
 own: update with `git pull` and `install.sh` (see the README).
 
+## Unreleased
+
+- The member card in the sidebar opens account settings and supports keyboard navigation.
+
 ## 2026-11-20
 
 - **README** in the same order as the other Paywarr repos, with an "Updating"

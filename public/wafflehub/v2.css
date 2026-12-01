@@ -211,6 +211,8 @@ body.wh-v2 { --wh-surface:#181c22; --wh-line:#303741; --wh-accent:#60a5fa; backg
 .wh-v2 .hub-extension-panel>header h2{font-size:24px;font-weight:700}
 .wh-v2 .hub-service-meta:only-child{grid-column:1/-1}
 .wh-v2 .hub-side-profile{display:flex;align-items:center;gap:10px}
+.wh-v2 .hub-side-profile:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.wh-v2 .hub-side-profile:focus-visible{outline:2px solid hsl(var(--color-primary));outline-offset:3px}
 .wh-v2 .hub-avatar{display:grid;place-items:center;width:36px;height:36px;flex:none;background:#20364a;color:#93c5fd;border-radius:50%;font-weight:700}
 .wh-v2 .hub-side-profile strong,.wh-v2 .hub-side-profile small{display:block}.wh-v2 .hub-side-profile small{font-size:11px;color:#b8c2ce;margin-top:3px}
 .wh-v2 .hub-footer{margin-top:24px}.wh-v2 .hub-footer-inner{padding-block:20px}.wh-v2 .hub-footer-inner>div{gap:16px}.wh-v2 .hub-footer-inner>div>div{gap:8px}
