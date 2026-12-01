@@ -299,51 +299,61 @@ html.dark .fi-ta-header-toolbar{padding-block:12px}
 html.dark .fi-ta-row:focus-within{outline:2px solid #9eafff;outline-offset:-2px}
 @media(max-width:767px){html.dark:has(.fi-sidebar-item.fi-active a[href*="/paywarr-"]) .fi-header{padding:14px}}
 
-/* Admin 14 — graphite operations suite */
-html.dark .fi-body{--studio-bg:#101116;--studio-panel:#1b1d25;--studio-line:#353743;background:#101116!important;color:#eef0f6}
-html.dark .fi-sidebar,html.dark .fi-topbar{background:#191b23!important;border-color:#353743}
+/* Admin 14.1 — cool blue operations suite */
+html.dark .fi-body{--studio-bg:#0d111b;--studio-panel:#121a28;--studio-line:#303e54;background:#0d111b!important;color:#eef0f6}
+html.dark .fi-sidebar,html.dark .fi-topbar{background:#101827!important;border-color:#303e54}
 html.dark .fi-sidebar .fi-sidebar-nav{padding-inline:14px!important}
 html.dark .fi-sidebar .fi-sidebar-nav-groups{padding-inline:0!important}
 html.dark .fi-sidebar .fi-sidebar-item-button{min-height:36px!important;border-radius:8px;padding-inline:12px!important}
-html.dark .fi-sidebar-item.fi-active :is(a,button){background:#39304f!important;box-shadow:inset 3px 0 #c4a8ff;color:#f2eaff!important}
-html.dark .fi-sidebar-group-label{color:#a7a5b7!important}
+html.dark .fi-sidebar-item.fi-active :is(a,button){background:#24334d!important;box-shadow:inset 3px 0 #91b9ff;color:#e5efff!important}
+html.dark .fi-sidebar-group-label{color:#92a4bf!important}
 html.dark .fi-sidebar-group-button{padding-block:8px}
 html.dark .fi-body .fi-main{padding-top:16px!important}
 html.dark .fi-page{gap:12px}
 html.dark .fi-header{margin-bottom:4px;padding-block:4px 12px}
 html.dark .fi-header-heading{font-size:clamp(24px,2vw,30px)}
-html.dark .fi-header .fi-btn.fi-color-primary{background:#c4a8ff;color:#211832;border-color:#c4a8ff}
-html.dark .fi-ta-ctn,html.dark .fi-section,html.dark .fi-modal-window{background:#1b1d25;border-color:#353743;border-radius:12px}
-html.dark .fi-ta-header-toolbar,html.dark .fi-section-header{background:#232630;padding:12px 16px}
-html.dark .fi-ta-header-cell{background:#171921;color:#c9cbd8}
-html.dark .fi-ta-row:nth-child(even){background:#20222c}
-html.dark .fi-ta-row:hover{background:#303044}
-html.dark .fi-ta-cell{border-color:#353743;padding-block:9px}
+html.dark .fi-header .fi-btn.fi-color-primary{background:#91b9ff;color:#101827;border-color:#91b9ff}
+html.dark .fi-ta-ctn,html.dark .fi-section,html.dark .fi-modal-window{background:#121a28;border-color:#303e54;border-radius:12px}
+html.dark .fi-ta-header-toolbar,html.dark .fi-section-header{background:#182336;padding:12px 16px}
+html.dark .fi-ta-header-cell{background:#101827;color:#c5d0e4}
+html.dark .fi-ta-row:nth-child(even){background:#172131}
+html.dark .fi-ta-row:hover{background:#23334a}
+html.dark .fi-ta-cell{border-color:#303e54;padding-block:9px}
 html.dark .fi-ta-text{padding-block:6px}
-html.dark .fi-ta-pagination{background:#191b23;padding:12px 16px;border-color:#353743}
+html.dark .fi-ta-pagination{background:#101827;padding:12px 16px;border-color:#303e54}
 html.dark .fi-ta-empty-state{padding-block:32px!important}
 html.dark .fi-section-content{padding:18px}
-html.dark .fi-input-wrp{background:#12141b;border-radius:8px;box-shadow:inset 0 0 0 1px #414452}
-html.dark .fi-input-wrp:focus-within{box-shadow:0 0 0 2px #c4a8ff}
-html.dark .fi-tabs{background:#171921;border-color:#353743;justify-content:flex-start;flex-wrap:wrap}
-html.dark .fi-tabs-item.fi-active{background:#39304f;color:#f2eaff}
-html.dark .fi-dropdown-panel{background:#232630;border-color:#414452}
-html.dark .fi-dropdown-list-item:hover{background:#39304f}
-html.dark .fi-modal-header,html.dark .fi-modal-footer{border-color:#353743}
-html.dark .fi-fo-field-wrp-label{color:#e4e3ed}
-html.dark .fi-btn:focus-visible,html.dark .fi-sidebar-item-button:focus-visible{outline:2px solid #c4a8ff;outline-offset:2px}
+html.dark .fi-input-wrp{background:#0e1725;border-radius:8px;box-shadow:inset 0 0 0 1px #344158}
+html.dark .fi-input-wrp:focus-within{box-shadow:0 0 0 2px #91b9ff}
+html.dark .fi-tabs{background:#101827;border-color:#303e54;justify-content:flex-start;flex-wrap:wrap}
+html.dark .fi-tabs-item.fi-active{background:#24334d;color:#e5efff}
+html.dark .fi-dropdown-panel{background:#182336;border-color:#344158}
+html.dark .fi-dropdown-list-item:hover{background:#24334d}
+html.dark .fi-modal-header,html.dark .fi-modal-footer{border-color:#303e54}
+html.dark .fi-fo-field-wrp-label{color:#dce5f5}
+html.dark .fi-btn:focus-visible,html.dark .fi-sidebar-item-button:focus-visible{outline:2px solid #91b9ff;outline-offset:2px}
 html.dark .wa-v10{gap:12px}
 html.dark .wa-v10-layout{gap:12px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
 html.dark .wa-v10-main,html.dark .wa-v10-rail{gap:12px}
-html.dark .wa-v10 .wa-metric{background:#1b1d25;border-color:#353743;min-height:94px;padding:12px}
-html.dark .wa-v10 .wa-detail{background:#1b1d25;border-color:#353743;padding:16px;border-radius:12px}
-html.dark .wa-v10 .wa-finance{background:linear-gradient(115deg,#342942,#1b1d25 75%);min-height:0;justify-content:flex-start}
+html.dark .wa-v10 .wa-metric{background:#121a28;border-color:#303e54;min-height:94px;padding:12px}
+html.dark .wa-v10 .wa-detail{background:#121a28;border-color:#303e54;padding:16px;border-radius:12px}
+html.dark .wa-v10 .wa-finance{background:linear-gradient(115deg,#253d60,#121a28 75%);min-height:0;justify-content:flex-start}
 html.dark .wa-v10 .wa-finance h3{font-size:20px}
 html.dark .wa-v10 .wa-finance-values{margin:12px 0;gap:24px}
 html.dark .wa-v10 .wa-finance-values strong{font-size:30px}
 html.dark .wa-v10 .wa-order-row{padding-block:10px}
 html.dark .wa-v10 .wa-growth{height:88px}
-html.dark .wa-growth i{background:#c4a8ff}
-html.dark .wa-v10 .wa-metric-icon{background:#30303e}
+html.dark .wa-growth i{background:#91b9ff}
+html.dark .wa-v10 .wa-metric-icon{background:#202d42}
 @media(max-width:950px){html.dark .wa-v10-layout{grid-template-columns:1fr}}
 @media(max-width:767px){html.dark .fi-section-content{padding:12px}html.dark .fi-header .fi-btn{padding-inline:10px}html.dark .fi-ta-header-toolbar{padding:10px}}
+
+/* Cool blue accents across existing widgets and resource pages */
+html.dark .wa-metric{--accent:#91b9ff}
+html.dark .wa-metric-1{--accent:#55d9aa}html.dark .wa-metric-2,html.dark .wa-metric-3{--accent:#ffc66d}html.dark .wa-metric-4{--accent:#79b9ff}
+html.dark .wa-eyebrow,html.dark .wa-finance .wa-eyebrow,html.dark .wa-order-link{color:#91b9ff}
+html.dark a.wa-metric:hover{background:#24334d;border-color:#91b9ff}
+html.dark a.wa-metric:focus-visible{outline-color:#91b9ff}
+html.dark .fi-sidebar-item.fi-active .fi-icon{color:#b9d4ff!important}
+html.dark .fi-ta-row:focus-within{outline-color:#91b9ff}
+html.dark:has(.fi-sidebar-item.fi-active a[href*="/users"]) .fi-ta-ctn,html.dark:has(.fi-sidebar-item.fi-active a[href*="/products"]) .fi-ta-ctn{border-top-color:#91b9ff}
