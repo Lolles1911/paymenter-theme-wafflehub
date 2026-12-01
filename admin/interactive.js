@@ -21,7 +21,7 @@ document.addEventListener('livewire:init',()=>{window.Livewire?.hook('morph.upda
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance();
 
 const layoutKey='wa-dashboard-layout-v1';
-function normalizeLayout(raw,ids){const seen=new Set();const result=[];for(const x of Array.isArray(raw)?raw:[]){if(!x||!ids.includes(x.id)||seen.has(x.id))continue;seen.add(x.id);result.push({id:x.id,hidden:x.hidden===true,wide:x.wide===true,size:[1,2,3].includes(x.size)?x.size:0})}for(const id of ids)if(!seen.has(id))result.push({id,hidden:false,wide:false});return result}
+function normalizeLayout(raw,ids){const seen=new Set();const result=[];for(const x of Array.isArray(raw)?raw:[]){if(!x||!ids.includes(x.id)||seen.has(x.id))continue;seen.add(x.id);result.push({id:x.id,hidden:x.hidden===true,wide:x.wide===true,size:[1,2,3].includes(x.size)?x.size:0})}for(const id of ids)if(!seen.has(id))result.push({id,hidden:widgets().some(w=>w.id===id&&w.node.classList.contains('wa-extra-widget')),wide:false});return result}
 function widgets(){return [...document.querySelectorAll('.wa-v10 .wa-metric,.wa-v10 .wa-detail')].map(n=>({node:n,id:n.matches('.wa-metric')?'metric:'+n.querySelector('.wa-metric-top span')?.textContent.trim():'section:'+n.querySelector('h3')?.textContent.trim()}))}
 function layout(){try{return normalizeLayout(JSON.parse(localStorage.getItem(profileStorage())||'null')||preset(widgets().map(w=>w.id),currentProfile()),widgets().map(w=>w.id))}catch{return normalizeLayout([],widgets().map(w=>w.id))}}
 function applyLayout(){const ws=widgets();if(!ws.length)return;const root=document.querySelector('.wa-v10');root.classList.add('wa-builder');const state=layout();for(const w of ws){const i=state.findIndex(x=>x.id===w.id),s=state[i];w.node.style.setProperty('--wa-order',i);w.node.classList.toggle('wa-builder-hidden',s.hidden);w.node.classList.toggle('wa-builder-wide',s.wide);w.node.dataset.waSize=s.size||0}}
@@ -36,7 +36,7 @@ const profileKey='wa-dashboard-profile';
 const profiles=['Personal','Business','Finance','Support'];
 function currentProfile(){try{const p=localStorage.getItem(profileKey);return profiles.includes(p)?p:'Personal'}catch{return 'Personal'}}
 function profileStorage(){const p=currentProfile();return p==='Personal'?layoutKey:layoutKey+'-'+p}
-function preset(ids,p){return ids.map(id=>({id,hidden:p==='Finance'?!/revenue|invoice|renewal|order/i.test(id):p==='Support'?!/ticket|customer|user|subscription/i.test(id):false,wide:false}))}
+function preset(ids,p){return ids.map(id=>({id,hidden:widgets().some(w=>w.id===id&&w.node.classList.contains('wa-extra-widget'))|| (p==='Finance'?!/revenue|invoice|renewal|order/i.test(id):p==='Support'?!/ticket|customer|user|subscription/i.test(id):false),wide:false}))}
 function writeLayout(state){try{localStorage.setItem(profileStorage(),JSON.stringify(state))}catch{}applyLayout();decorate()}
 function changeWidget(id,fn){const state=layout();const item=state.find(x=>x.id===id);if(item){fn(item);writeLayout(state)}}
 let pointerDrag=null;

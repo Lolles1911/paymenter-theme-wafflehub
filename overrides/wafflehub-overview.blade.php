@@ -75,5 +75,26 @@
         </section>
     </aside>
   </div>
+
+  <div class="wa-extra-widgets">
+    @foreach($mrr as $currency => $amount)
+      <section class="wa-detail wa-extra-widget"><h3>MRR · {{ $currency }}</h3><strong class="wa-extra-value">{{ number_format($amount, 2) }} {{ $currency }}</strong><p>Estimated monthly recurring revenue</p></section>
+      <section class="wa-detail wa-extra-widget"><h3>ARR · {{ $currency }}</h3><strong class="wa-extra-value">{{ number_format($amount * 12, 2) }} {{ $currency }}</strong><p>Estimated annual recurring revenue</p></section>
+    @endforeach
+    @if(count($growth))
+      <section class="wa-detail wa-extra-widget"><h3>New customers today</h3><strong class="wa-extra-value">{{ end($growth)['count'] }}</strong><p>Registrations today</p></section>
+      <section class="wa-detail wa-extra-widget"><h3>New customers · 7 days</h3><strong class="wa-extra-value">{{ array_sum(array_column(array_slice($growth, -7), 'count')) }}</strong><p>Registrations over the last seven calendar days</p></section>
+      <section class="wa-detail wa-extra-widget"><h3>New customers · 14 days</h3><strong class="wa-extra-value">{{ array_sum(array_column($growth, 'count')) }}</strong><p>Registrations over the last fourteen calendar days</p></section>
+    @endif
+    @if(\App\Admin\Resources\ServiceResource::canAccess() && \App\Admin\Resources\ServiceResource::canViewAny())
+      <section class="wa-detail wa-extra-widget"><h3>Past due services</h3><strong class="wa-extra-value">{{ $overdue }}</strong><p>Active services past their expiry date</p></section>
+      <section class="wa-detail wa-extra-widget"><h3>Total subscriptions</h3><strong class="wa-extra-value">{{ $serviceBreakdown->sum('total') }}</strong><p>All visible service statuses</p></section>
+      @foreach($serviceBreakdown as $segment)
+        <section class="wa-detail wa-extra-widget"><h3>Services · {{ ucfirst($segment->status instanceof \BackedEnum ? $segment->status->value : $segment->status) }}</h3><strong class="wa-extra-value">{{ $segment->total }}</strong><p>Services in this status</p></section>
+      @endforeach
+    @endif
+    <section class="wa-detail wa-extra-widget"><h3>Dashboard refresh</h3><strong class="wa-extra-value">{{ now()->format('H:i:s') }}</strong><p>Last server render · {{ now()->format('d M Y') }}</p></section>
+  </div>
+
 </div>
 </x-filament-widgets::widget>

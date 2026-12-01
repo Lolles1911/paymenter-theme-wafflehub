@@ -7,11 +7,11 @@ $marker = '/* WaffleHub Admin stylesheet */';
 $anchor = 'return Blade::render(File::get($pathToUse));';
 $replacement = <<<'CODE'
 return Blade::render(File::get($pathToUse))
-                        . '<link rel="stylesheet" href="' . e(asset('wafflehub-admin/admin.css')) . '??v=interactive.6">' . '<script defer src="' . e(asset('wafflehub-admin/interactive.js')) . '?v=6"></script>';
+                        . '<link rel="stylesheet" href="' . e(asset('wafflehub-admin/admin.css')) . '??v=interactive.7">' . '<script defer src="' . e(asset('wafflehub-admin/interactive.js')) . '?v=7"></script>';
 CODE;
 if (str_contains($s, $marker)) {
     if (str_contains($s, 'wafflehub-admin/interactive.js')) {
-        $updated = str_replace(["?v=interactive.5", "interactive.js')) . '?v=5"], ["?v=interactive.6", "interactive.js')) . '?v=6"], $s);
+        $updated = str_replace(["?v=interactive.6", "interactive.js')) . '?v=6"], ["?v=interactive.7", "interactive.js')) . '?v=7"], $s);
         exit($updated === $s || file_put_contents($p, $updated, LOCK_EX) !== false ? 0 : 1);
     }
     $needle = "e(asset('wafflehub-admin/admin.css')) . '?v=1.0.0-dev.1\">';";
