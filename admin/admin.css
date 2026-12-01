@@ -357,3 +357,20 @@ html.dark a.wa-metric:focus-visible{outline-color:#91b9ff}
 html.dark .fi-sidebar-item.fi-active .fi-icon{color:#b9d4ff!important}
 html.dark .fi-ta-row:focus-within{outline-color:#91b9ff}
 html.dark:has(.fi-sidebar-item.fi-active a[href*="/users"]) .fi-ta-ctn,html.dark:has(.fi-sidebar-item.fi-active a[href*="/products"]) .fi-ta-ctn{border-top-color:#91b9ff}
+
+/* Interactive edition — cool blue */
+.wa-tools{display:flex;align-items:center;gap:8px;margin-inline:10px}
+.wa-tools button,#wa-command button{background:#182336;color:#cfe0fa;border:1px solid #344158;border-radius:8px;padding:7px 10px;font-size:12px;cursor:pointer}
+.wa-tools button[aria-pressed=true]{background:#30496b;color:#fff}
+#wa-command{position:fixed;inset:0;margin:12vh auto auto;width:min(560px,92vw);max-height:70vh;overflow:auto;background:#121a28;color:#eef4ff;border:1px solid #405675;border-radius:16px;padding:18px;box-shadow:0 20px 80px #0008}
+#wa-command::backdrop{background:#070d18b8}
+#wa-command>div:first-child{display:flex;gap:10px}
+#wa-command input{flex:1;min-width:0;background:#0d111b;color:#eef4ff;border:1px solid #405675;border-radius:8px;padding:12px}
+.wa-command-results{display:grid;gap:4px;margin-top:12px}
+.wa-command-results a{display:block;padding:10px 12px;border-radius:7px;color:#cfe0fa}
+.wa-command-results a:hover,.wa-command-results a:focus-visible{background:#243b5a;outline:1px solid #91b9ff}
+html.wa-compact .fi-ta-cell,html.wa-compact .fi-ta-text{padding-block:3px!important}
+html.wa-compact .fi-sidebar-item-button{min-height:29px!important;padding-block:3px!important}
+html.wa-compact .wa-v10 .wa-detail{padding:10px}
+@media(max-width:767px){.wa-tools{display:none}}
+@media(prefers-reduced-motion:no-preference){.wa-metric,.wa-tools button{transition:background .18s,border-color .18s}}
