@@ -7,15 +7,15 @@ $marker = '/* WaffleHub Admin stylesheet */';
 $anchor = 'return Blade::render(File::get($pathToUse));';
 $replacement = <<<'CODE'
 return Blade::render(File::get($pathToUse))
-                        . '<link rel="stylesheet" href="' . e(asset('wafflehub-admin/admin.css')) . '?v=interactive.11">' . '<script defer src="' . e(asset('wafflehub-admin/interactive.js')) . '?v=11"></script>';
+                        . '<link rel="stylesheet" href="' . e(asset('wafflehub-admin/admin.css')) . '?v=interactive.12">' . '<script defer src="' . e(asset('wafflehub-admin/interactive.js')) . '?v=12"></script>';
 CODE;
 if (str_contains($s, $marker)) {
     if (str_contains($s, 'wafflehub-admin/interactive.js')) {
         $updated = $s;
-        foreach (range(10, 1) as $version) {
-            $updated = str_replace(["?v=interactive." . $version, "interactive.js')) . '?v=" . $version], ["?v=interactive.11", "interactive.js')) . '?v=11"], $updated);
+        foreach (range(11, 1) as $version) {
+            $updated = str_replace(["?v=interactive." . $version, "interactive.js')) . '?v=" . $version], ["?v=interactive.12", "interactive.js')) . '?v=12"], $updated);
         }
-        $updated = str_replace('?v=interactive.11', '?v=interactive.11', $updated);
+        $updated = str_replace('?v=interactive.12', '?v=interactive.12', $updated);
         if (!str_contains($updated, 'wafflehub-admin/gridstack.js')) {
             $needle = " . '<script defer src=\"' . e(asset('wafflehub-admin/interactive.js'))";
             $prefix = " . '<link rel=\"stylesheet\" href=\"' . e(asset('wafflehub-admin/gridstack.css')) . '\">' . '<script defer src=\"' . e(asset('wafflehub-admin/gridstack.js')) . '\"></script>'";
