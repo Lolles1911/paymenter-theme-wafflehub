@@ -93,6 +93,49 @@
         <section class="wa-detail wa-extra-widget"><h3>Services · {{ ucfirst($segment->status instanceof \BackedEnum ? $segment->status->value : $segment->status) }}</h3><strong class="wa-extra-value">{{ $segment->total }}</strong><p>Services in this status</p></section>
       @endforeach
     @endif
+
+    @if(auth()->user()?->hasPermission('admin.services.view') && class_exists(\Paymenter\Extensions\Servers\Wizarr\Wizarr::class))
+      @php
+        $mediaCards = [];
+        try {
+          $base = \App\Models\Service::query()->where('status','active')->whereHas('product.server', fn ($q) => $q->where('extension','Wizarr'));
+          $mediaCards['Free Paywarr subscriptions'] = (clone $base)->where('price',0)->count();
+          $mediaCards['Paid Paywarr subscriptions'] = (clone $base)->where('price','>',0)->count();
+          $mediaCards['Paywarr renewals · 7 days'] = (clone $base)->whereBetween('expires_at',[now(),now()->addDays(7)])->count();
+        } catch (\Throwable $e) {}
+        $inventory = null;
+        try { $inventory = \Paymenter\Extensions\Servers\Wizarr\Admin\PaywarrInventory::cached(); } catch (\Throwable $e) {}
+        $complete = is_array($inventory) && count($inventory)>0 && collect($inventory)->every(fn ($b) => !empty($b['ok']));
+        $invitations = $complete ? collect($inventory)->flatMap(fn ($b) => $b['invitations'] ?? []) : null;
+        foreach (['pending'=>'Unused invitations','used'=>'Used invitations','expired'=>'Expired invitations'] as $status=>$label) {
+          $mediaCards[$label] = $invitations?->filter(fn ($i) => ($i['progress'] ?? $i['status'] ?? '') === $status)->count();
+        }
+        $mediaCards['Media connections online'] = is_array($inventory) && count($inventory) ? collect($inventory)->filter(fn ($b) => !empty($b['ok']))->count() : null;
+        $streamRows = null; $serverRows = null;
+        try {
+          $snapshot = \Illuminate\Support\Facades\Cache::remember('wafflehub:media:dashboard:v1',60,function () {
+            $client = (new \Paymenter\Extensions\Servers\Wizarr\Wizarr([]))->tracearrOrAny();
+            $result = ['streams'=>null,'servers'=>null];
+            if ($client) {
+              try { $result['streams']=$client->streams(); } catch (\Throwable $e) {}
+              try { $result['servers']=$client->servers(); } catch (\Throwable $e) {}
+            }
+            return $result;
+          });
+          $streamRows = $snapshot['streams']; $serverRows = $snapshot['servers'];
+        } catch (\Throwable $e) {}
+        $mediaCards['Active streams'] = is_array($streamRows) ? count($streamRows) : null;
+        $mediaCards['Streaming accounts'] = is_array($streamRows) ? collect($streamRows)->filter(fn ($s)=>!empty($s['username']))->map(fn ($s)=>strtolower(($s['server_type'] ?? '').'|'.($s['server_name'] ?? '').'|'.$s['username']))->unique()->count() : null;
+        foreach (['Jellyfin','Plex','Silo','Emby'] as $type) {
+          $tracked = is_array($serverRows) && collect($serverRows)->contains(fn ($s)=>strtolower($s['server_type'] ?? '')===strtolower($type));
+          $mediaCards[$type.' streams'] = $tracked && is_array($streamRows) ? collect($streamRows)->filter(fn ($s)=>strtolower($s['server_type'] ?? '')===strtolower($type))->count() : null;
+        }
+        $mediaCards['Tracearr servers online'] = is_array($serverRows) ? collect($serverRows)->where('status','up')->count() : null;
+      @endphp
+      @foreach($mediaCards as $label=>$value)
+        <section class="wa-detail wa-extra-widget"><h3>{{ $label }}</h3><strong class="wa-extra-value">{{ $value ?? '—' }}</strong><p>{{ $value === null ? 'Data unavailable or integration not configured' : 'Paywarr / Tracearr · server data' }}</p></section>
+      @endforeach
+    @endif
     <section class="wa-detail wa-extra-widget"><h3>Dashboard refresh</h3><strong class="wa-extra-value">{{ now()->format('H:i:s') }}</strong><p>Last server render · {{ now()->format('d M Y') }}</p></section>
   </div>
 
