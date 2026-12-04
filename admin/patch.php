@@ -6,7 +6,7 @@ $marker = '/* WaffleHub Admin stylesheet */';
 $anchor = 'return Blade::render(File::get($pathToUse));';
 $replacement = <<<'CODE'
 return Blade::render(File::get($pathToUse))
- . '<link rel="stylesheet" href="' . e(asset('wafflehub-admin/admin.css')) . '?v=interactive.14">'
+ . '<link rel="stylesheet" href="' . e(asset('wafflehub-admin/admin.css')) . '?v=interactive.15">'
  . '<link rel="stylesheet" href="' . e(asset('wafflehub-admin/gridstack.css')) . '">'
  . '<script defer src="' . e(asset('wafflehub-admin/gridstack.js')) . '"></script>'
   . '<script defer src="' . e(asset('wafflehub-admin/motion.js')) . '"></script>' . '<script defer src="' . e(asset('wafflehub-admin/echarts.js')) . '"></script>' . '<script defer src="' . e(asset('wafflehub-admin/lucide.js')) . '"></script>'
