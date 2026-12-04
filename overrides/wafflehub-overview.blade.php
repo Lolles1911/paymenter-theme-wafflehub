@@ -43,7 +43,7 @@
                 @php
                     $total = (int) $serviceBreakdown->sum('total');
                     $offset = 0;
-                    $palette = ['active'=>'#55d9aa','suspended'=>'#ffc66d','cancelled'=>'#f08090','canceled'=>'#f08090','pending'=>'#a99aff'];
+                    $palette = ['active'=>'#55d9aa','suspended'=>'#ffc66d','cancelled'=>'#f08090','canceled'=>'#f08090','pending'=>'#91b9ff'];
                 @endphp
                 <div class="wa-breakdown">
                     <div class="wa-donut" role="img" aria-label="{{ $total }} subscriptions">
