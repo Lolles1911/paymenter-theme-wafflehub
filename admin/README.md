@@ -1,0 +1,2 @@
+# Paywarr Admin Theme
+Filament 5 dark-mode CSS overlay. No Node or Vite build. Run `sh admin/install.sh Paywarr` from the repository on Unraid. This temporarily patches the installed provider, backs it up and restarts the container. Reapply after container recreation. Rollback: copy AdminPanelProvider.php.wafflehub-backup over AdminPanelProvider.php inside the container and restart. Existing Paywarr hooks and widget data are preserved. Browser testing pending.

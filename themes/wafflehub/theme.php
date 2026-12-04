@@ -1,19 +1,19 @@
 <?php
 
 /*
- * WaffleHub - a dark Paymenter theme with a soft violet-to-pink glow.
+ * Paywarr - a dark Paymenter theme with a soft violet-to-pink glow.
  *
  * Built on top of Paymenter's default theme: every page that is not in
  * views/ here comes from themes/default, so Paymenter updates keep working.
- * The default pages get WaffleHub's look from css/app.css.
+ * The default pages get Paywarr's look from css/app.css.
  *
  * Colours are HSL. The admin colour pickers save them as "hsl(h, s%, l%)".
  */
 
 return [
-    'name' => 'WaffleHub',
-    'author' => 'WaffleHub',
-    'url' => 'https://wafflehub.net',
+    'name' => 'Paywarr Theme',
+    'author' => 'Paywarr',
+    'url' => 'https://github.com/Lolles1911/Paywarr',
 
     'settings' => [
         // --- Front page -----------------------------------------------------
@@ -50,7 +50,7 @@ return [
             'label' => 'Front page: poster wall images (optional)',
             'type' => 'textarea',
             'default' => '',
-            'description' => 'One image address per line, e.g. posters you have uploaded or from your media server. Empty = WaffleHub\'s own waffle posters. Images from another site are loaded from that site by every visitor.',
+            'description' => 'One image address per line, e.g. posters you have uploaded or from your media server. Empty = Paywarr\'s own waffle posters. Images from another site are loaded from that site by every visitor.',
         ],
         [
             'name' => 'show_steps',
@@ -106,7 +106,7 @@ return [
 
         // --- Colours (dark only) -------------------------------------------
         // The accent gradient runs from Primary to Secondary. The keys start with
-        // "night-" so colours saved for the earlier, caramel WaffleHub don't apply.
+        // "night-" so colours saved for the earlier, caramel Paywarr don't apply.
         ['name' => 'night-primary', 'label' => 'Primary - Accent (buttons, links)', 'type' => 'color', 'default' => 'hsl(266, 85%, 72%)'],
         ['name' => 'night-secondary', 'label' => 'Secondary - End of the accent gradient', 'type' => 'color', 'default' => 'hsl(325, 80%, 70%)'],
         ['name' => 'night-tertiary', 'label' => 'A third tone (drawn screen on the front page)', 'type' => 'color', 'default' => 'hsl(230, 70%, 62%)'],

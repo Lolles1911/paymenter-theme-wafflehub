@@ -1,0 +1,3 @@
+# Admin 12 — resource workspaces
+
+Native Filament query tabs for six list pages. Existing resource queries, authorization, actions and ticket widgets remain intact. No database changes. Install after updating the branch with `sh admin/resources-install.sh Paywarr`. The installer compares installed files to Paymenter v1.5.9 originals and refuses unexpected customizations, lints all replacements before copying, and restores originals on copy/cache failure. Container recreation removes these non-mounted changes. Runtime testing on Paywarr is required. Order tabs describe related service status, not an order status. Renewal tabs use service expiry dates, not payment guarantees.

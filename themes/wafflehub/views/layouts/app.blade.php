@@ -18,6 +18,7 @@
     @vite(['themes/default/js/app.js'], 'default')
     @vite(['themes/' . config('settings.theme') . '/css/app.css'], config('settings.theme'))
     @include('layouts.colors')
+    <link rel="stylesheet" href="{{ asset('wafflehub/v2.css') }}?v=2.0.0-dev.8">
 
     @if (config('settings.favicon'))
     <link rel="icon" href="{{ Storage::url(config('settings.favicon')) }}">
@@ -38,22 +39,20 @@
     <meta content="{{ $image }}" name="image">
     @endisset
 
-    <meta name="theme-color" content="{{ theme('background', 'hsl(252, 45%, 4%)') }}">
+    <meta name="theme-color" content="#101216">
 
     {!! hook('head') !!}
 </head>
 
 {{-- WaffleHub: dark only, so no light/dark switching; "theme" stays defined for anything that reads it. --}}
-<body class="dark w-full bg-background text-base min-h-screen flex flex-col antialiased {{ theme('motion', true) ? 'ag-motion' : '' }}"
+<body class="wh-v2 {{ (isset($sidebar) && $sidebar) ? 'hub-has-sidebar' : '' }} dark w-full bg-background text-base min-h-screen flex flex-col antialiased {{ theme('motion', true) ? 'ag-motion' : '' }}"
     x-cloak
     x-data="{ theme: 'dark', isDark: true }"
 >
     {{-- WaffleHub: the soft light behind every page. --}}
     <div class="ag-backdrop" aria-hidden="true"><span></span><span></span><span></span></div>
     {{-- WaffleHub: the sign-in pages get the poster wall behind the form. --}}
-    @if (request()->is('login', 'register', 'password/*', '2fa', 'email/verify*'))
-    <div class="ag-auth-wall"><x-poster-wall /></div>
-    @endif
+
     {!! hook('body') !!}
     <x-navigation />
     <div class="w-full flex flex-grow">

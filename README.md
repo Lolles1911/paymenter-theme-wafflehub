@@ -1,8 +1,7 @@
-# WaffleHub, a theme for Paymenter
+# Paywarr Theme for Paymenter
 
 A dark, streaming-style theme for Paymenter: a wall of movie posters on the
-front page, frosted-glass panels, and a soft violet-to-pink accent. With the
-WaffleHub waffle logo.
+front page, frosted-glass panels, and a soft violet-to-pink accent. With configurable shop branding.
 
 ![The front page](screenshots/forside.png)
 
@@ -22,14 +21,14 @@ WaffleHub waffle logo.
 The theme builds on Paymenter's default theme. Every page that is not in
 `themes/wafflehub/views` comes from the default theme, so the cart, checkout,
 client area and invoices work as before and keep up when Paymenter is updated.
-They get WaffleHub's look from the stylesheet.
+They get Paywarr's look from the stylesheet.
 
 | Changed | How |
 |---|---|
 | Colours | Dark only (no light mode, no switch). One accent pair, violet to pink, and a soft light behind the pages |
 | Font | Space Grotesk, served from your own server (no Google Fonts) |
 | Front page | The headline over a wall of tilted posters that drift slowly; "How to get started" in three steps; subscriptions as cards |
-| Posters | WaffleHub's own 18 waffle posters (astronaut, detective, cowboy …), or your own images, see *Customising* |
+| Posters | Paywarr's own 18 waffle posters (astronaut, detective, cowboy …), or your own images, see *Customising* |
 | Sign-in pages | Sign in, sign up and password reset as a glass card over the poster wall |
 | Product page | The product on the left, the price and "Add to cart" in a card on the right (below on a phone) |
 | Panels | Every card, menu and box is frosted glass; the top bar has a thin accent line |
@@ -74,23 +73,23 @@ The script also clears Paymenter's view cache, so the new look shows at once.
 
 ## Customising
 
-Under **Admin → Settings → Theme**, with WaffleHub selected:
+Under **Admin → Settings → Theme**, with Paywarr selected:
 
 - **Home page texts:** small label, heading, body text (Markdown) and button
   text. **Leave a field empty** to get the default text in the visitor's
   language; anything you type is shown as it is, in every language. If the
   shop's name appears in the heading, it gets the accent gradient.
 - **Poster wall images:** one image address per line, e.g. posters you have
-  uploaded somewhere or from your media server. Empty = WaffleHub's waffle
+  uploaded somewhere or from your media server. Empty = Paywarr's waffle
   posters.
   Images on another site are loaded from that site by every visitor.
 - **"How to get started"** can be turned off.
 - **Moving light in the background:** turns the drifting posters and light off.
 - **Colours:** the accent (Primary to Secondary), text, borders and
-  backgrounds. "Reset Colors" puts them back to WaffleHub's colours.
+  backgrounds. "Reset Colors" puts them back to Paywarr's colours.
 - **Logo and favicon** are uploaded under Settings → General as usual.
 
-**Upgrading from the earlier, caramel WaffleHub:** the texts you saved are
+**Upgrading from the earlier, caramel Paywarr:** the texts you saved are
 kept. Colours saved for the caramel version are not used (the new colour
 settings have other names), so the new look shows right away. The caramel
 version is still in the repo's history (commit `8c10916`).
