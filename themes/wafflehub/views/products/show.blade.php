@@ -24,7 +24,7 @@
 
         <aside class="hub-tile hub-purchase wh-price">
             <div class="hub-purchase-top">
-                <span class="hub-eyebrow">{{ __('product.price') }}</span>
+                <span class="hub-eyebrow">Access</span>
                 @if ($product->stock === 0)
                 <span class="hub-product-state is-unavailable">
                     {{ __('product.out_of_stock', ['product' => $product->name]) }}
@@ -35,7 +35,6 @@
             </div>
 
             <p class="hub-plan-price">{{ $product->price()->formatted->price }}</p>
-            <p class="hub-purchase-note">{{ $product->price()->available ? __('product.available') : __('product.unavailable') }}</p>
 
             @if ($canBuy)
             <a href="{{ route('products.checkout', ['category' => $category, 'product' => $product->slug]) }}"
